@@ -1,0 +1,3068 @@
+{
+ "graph": {
+  "domain": "finance",
+  "seed": 7,
+  "planted": {
+   "aggregate": "C001",
+   "chain_root": "C002",
+   "chain_mid": "C017",
+   "chain_leaf": "C047",
+   "near_miss_parent": "C003",
+   "near_miss_indirect": "C018",
+   "near_miss_49": "C004",
+   "boundary_50": "C019",
+   "listed_company": "C020",
+   "listed_parent_child": "C048"
+  }
+ },
+ "nodes": [
+  {
+   "id": "K01",
+   "type": "country",
+   "name": "United Kingdom"
+  },
+  {
+   "id": "K02",
+   "type": "country",
+   "name": "Germany"
+  },
+  {
+   "id": "K03",
+   "type": "country",
+   "name": "Netherlands"
+  },
+  {
+   "id": "K04",
+   "type": "country",
+   "name": "Luxembourg"
+  },
+  {
+   "id": "K05",
+   "type": "country",
+   "name": "Ireland"
+  },
+  {
+   "id": "K06",
+   "type": "country",
+   "name": "Singapore"
+  },
+  {
+   "id": "K07",
+   "type": "country",
+   "name": "United States"
+  },
+  {
+   "id": "K08",
+   "type": "country",
+   "name": "Switzerland"
+  },
+  {
+   "id": "P01",
+   "type": "person",
+   "name": "Umar Zoller",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P02",
+   "type": "person",
+   "name": "Celine Petrakis",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P03",
+   "type": "person",
+   "name": "Elif Petrakis",
+   "listed_sanctioned": true
+  },
+  {
+   "id": "P04",
+   "type": "person",
+   "name": "Jonas Jandreau",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P05",
+   "type": "person",
+   "name": "Elif Halvorsen",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P06",
+   "type": "person",
+   "name": "Dorian Lindqvist",
+   "listed_sanctioned": true
+  },
+  {
+   "id": "P07",
+   "type": "person",
+   "name": "Kira Valcourt",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P08",
+   "type": "person",
+   "name": "Leon Dravik",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P09",
+   "type": "person",
+   "name": "Bastian Petrakis",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P10",
+   "type": "person",
+   "name": "Hugo Kovac",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P11",
+   "type": "person",
+   "name": "Leon Brandt",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P12",
+   "type": "person",
+   "name": "Felix Halvorsen",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P13",
+   "type": "person",
+   "name": "Rosa Halvorsen",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P14",
+   "type": "person",
+   "name": "Matteo Rasmussen",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P15",
+   "type": "person",
+   "name": "Kira Okafor",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P16",
+   "type": "person",
+   "name": "Quinn Petrakis",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P17",
+   "type": "person",
+   "name": "Greta Castellan",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P18",
+   "type": "person",
+   "name": "Vera Zoller",
+   "listed_sanctioned": true
+  },
+  {
+   "id": "P19",
+   "type": "person",
+   "name": "Vera Castellan",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P20",
+   "type": "person",
+   "name": "Xavier Jandreau",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P21",
+   "type": "person",
+   "name": "Umar Grisham",
+   "listed_sanctioned": true
+  },
+  {
+   "id": "P22",
+   "type": "person",
+   "name": "Noor Rasmussen",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P23",
+   "type": "person",
+   "name": "Nikolai Jandreau",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "P24",
+   "type": "person",
+   "name": "Dorian Quint",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F01",
+   "type": "fund",
+   "name": "Lunford Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B01",
+   "type": "bank",
+   "name": "Fenwick Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F02",
+   "type": "fund",
+   "name": "Norcroft Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B02",
+   "type": "bank",
+   "name": "Wynvale Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F03",
+   "type": "fund",
+   "name": "Belwood Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B03",
+   "type": "bank",
+   "name": "Corcroft Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F04",
+   "type": "fund",
+   "name": "Greford Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B04",
+   "type": "bank",
+   "name": "Sarstone Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F05",
+   "type": "fund",
+   "name": "Dalvale Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B05",
+   "type": "bank",
+   "name": "Marcroft Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F06",
+   "type": "fund",
+   "name": "Talgate Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B06",
+   "type": "bank",
+   "name": "Belholm Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F07",
+   "type": "fund",
+   "name": "Rosstone Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B07",
+   "type": "bank",
+   "name": "Holstone Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F08",
+   "type": "fund",
+   "name": "Belstone Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B08",
+   "type": "bank",
+   "name": "Corholm Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F09",
+   "type": "fund",
+   "name": "Oakbury Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B09",
+   "type": "bank",
+   "name": "Oakstone Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "F10",
+   "type": "fund",
+   "name": "Corbridge Capital",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "B10",
+   "type": "bank",
+   "name": "Ivovale Bank",
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C001",
+   "type": "company",
+   "name": "Dalmere Group",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C002",
+   "type": "company",
+   "name": "Sarbury Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C003",
+   "type": "company",
+   "name": "Oakcroft Group",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C004",
+   "type": "company",
+   "name": "Corford Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C005",
+   "type": "company",
+   "name": "Grevale Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C006",
+   "type": "company",
+   "name": "Talstone Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C007",
+   "type": "company",
+   "name": "Elmvale Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C008",
+   "type": "company",
+   "name": "Holwood Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C009",
+   "type": "company",
+   "name": "Vercroft Group",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C010",
+   "type": "company",
+   "name": "Verhaven Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C011",
+   "type": "company",
+   "name": "Hartstone Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C012",
+   "type": "company",
+   "name": "Cormere Group",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C013",
+   "type": "company",
+   "name": "Talmore Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C014",
+   "type": "company",
+   "name": "Talholm Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C015",
+   "type": "company",
+   "name": "Norfield Group",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C016",
+   "type": "company",
+   "name": "Belmore Holdings",
+   "sector": "Holding",
+   "layer": 1,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C017",
+   "type": "company",
+   "name": "Holfield Logistics",
+   "sector": "Logistics",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C018",
+   "type": "company",
+   "name": "Belfield Retail",
+   "sector": "Retail",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C019",
+   "type": "company",
+   "name": "Talford Pharma",
+   "sector": "Pharma",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C020",
+   "type": "company",
+   "name": "Elmfield Telecom",
+   "sector": "Telecoms",
+   "layer": 2,
+   "listed_sanctioned": true
+  },
+  {
+   "id": "C021",
+   "type": "company",
+   "name": "Jungate Pharma",
+   "sector": "Pharma",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C022",
+   "type": "company",
+   "name": "Grebury Energy",
+   "sector": "Energy",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C023",
+   "type": "company",
+   "name": "Elmgate Construction",
+   "sector": "Construction",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C024",
+   "type": "company",
+   "name": "Sarhaven Foods",
+   "sector": "Food",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C025",
+   "type": "company",
+   "name": "Elmford Logistics",
+   "sector": "Logistics",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C026",
+   "type": "company",
+   "name": "Talcroft Retail",
+   "sector": "Retail",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C027",
+   "type": "company",
+   "name": "Kescroft Energy",
+   "sector": "Energy",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C028",
+   "type": "company",
+   "name": "Talmere Shipping",
+   "sector": "Shipping",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C029",
+   "type": "company",
+   "name": "Yorstone Foods",
+   "sector": "Food",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C030",
+   "type": "company",
+   "name": "Galwick Construction",
+   "sector": "Construction",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C031",
+   "type": "company",
+   "name": "Dalcroft Foods",
+   "sector": "Food",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C032",
+   "type": "company",
+   "name": "Talbury Pharma",
+   "sector": "Pharma",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C033",
+   "type": "company",
+   "name": "Calholm Foods",
+   "sector": "Food",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C034",
+   "type": "company",
+   "name": "Verbury Shipping",
+   "sector": "Shipping",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C035",
+   "type": "company",
+   "name": "Galhaven Construction",
+   "sector": "Construction",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C036",
+   "type": "company",
+   "name": "Marmore Software",
+   "sector": "Software",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C037",
+   "type": "company",
+   "name": "Dalstone Energy",
+   "sector": "Energy",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C038",
+   "type": "company",
+   "name": "Sarmore Telecom",
+   "sector": "Telecoms",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C039",
+   "type": "company",
+   "name": "Zelstone Telecom",
+   "sector": "Telecoms",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C040",
+   "type": "company",
+   "name": "Corwick Software",
+   "sector": "Software",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C041",
+   "type": "company",
+   "name": "Talvale Foods",
+   "sector": "Food",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C042",
+   "type": "company",
+   "name": "Grehaven Logistics",
+   "sector": "Logistics",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C043",
+   "type": "company",
+   "name": "Vermere Shipping",
+   "sector": "Shipping",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C044",
+   "type": "company",
+   "name": "Holford Shipping",
+   "sector": "Shipping",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C045",
+   "type": "company",
+   "name": "Quillholm Telecom",
+   "sector": "Telecoms",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C046",
+   "type": "company",
+   "name": "Yorvale Energy",
+   "sector": "Energy",
+   "layer": 2,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C047",
+   "type": "company",
+   "name": "Sarwick Logistics",
+   "sector": "Logistics",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C048",
+   "type": "company",
+   "name": "Oakfield Construction",
+   "sector": "Construction",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C049",
+   "type": "company",
+   "name": "Kesmore Energy",
+   "sector": "Energy",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C050",
+   "type": "company",
+   "name": "Pengate Software",
+   "sector": "Software",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C051",
+   "type": "company",
+   "name": "Dunton Logistics",
+   "sector": "Logistics",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C052",
+   "type": "company",
+   "name": "Pencroft Retail",
+   "sector": "Retail",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C053",
+   "type": "company",
+   "name": "Marbridge Telecom",
+   "sector": "Telecoms",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C054",
+   "type": "company",
+   "name": "Kesvale Software",
+   "sector": "Software",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C055",
+   "type": "company",
+   "name": "Ivocroft Logistics",
+   "sector": "Logistics",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C056",
+   "type": "company",
+   "name": "Calmore Pharma",
+   "sector": "Pharma",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C057",
+   "type": "company",
+   "name": "Yorbury Software",
+   "sector": "Software",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C058",
+   "type": "company",
+   "name": "Ivostone Pharma",
+   "sector": "Pharma",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C059",
+   "type": "company",
+   "name": "Corton Telecom",
+   "sector": "Telecoms",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C060",
+   "type": "company",
+   "name": "Talwood Mining",
+   "sector": "Mining",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C061",
+   "type": "company",
+   "name": "Brammere Retail",
+   "sector": "Retail",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C062",
+   "type": "company",
+   "name": "Rosgate Pharma",
+   "sector": "Pharma",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C063",
+   "type": "company",
+   "name": "Quillgate Shipping",
+   "sector": "Shipping",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C064",
+   "type": "company",
+   "name": "Lunmore Energy",
+   "sector": "Energy",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C065",
+   "type": "company",
+   "name": "Penstone Software",
+   "sector": "Software",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C066",
+   "type": "company",
+   "name": "Junbury Software",
+   "sector": "Software",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C067",
+   "type": "company",
+   "name": "Ulton Shipping",
+   "sector": "Shipping",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C068",
+   "type": "company",
+   "name": "Hartwood Software",
+   "sector": "Software",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C069",
+   "type": "company",
+   "name": "Dunford Logistics",
+   "sector": "Logistics",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C070",
+   "type": "company",
+   "name": "Roscroft Shipping",
+   "sector": "Shipping",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C071",
+   "type": "company",
+   "name": "Dunvale Construction",
+   "sector": "Construction",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C072",
+   "type": "company",
+   "name": "Fenwood Mining",
+   "sector": "Mining",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C073",
+   "type": "company",
+   "name": "Zelhaven Shipping",
+   "sector": "Shipping",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C074",
+   "type": "company",
+   "name": "Hartgate Foods",
+   "sector": "Food",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C075",
+   "type": "company",
+   "name": "Quillmore Pharma",
+   "sector": "Pharma",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C076",
+   "type": "company",
+   "name": "Oakbridge Shipping",
+   "sector": "Shipping",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C077",
+   "type": "company",
+   "name": "Belbridge Logistics",
+   "sector": "Logistics",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C078",
+   "type": "company",
+   "name": "Wynbury Retail",
+   "sector": "Retail",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C079",
+   "type": "company",
+   "name": "Corwood Pharma",
+   "sector": "Pharma",
+   "layer": 3,
+   "listed_sanctioned": false
+  },
+  {
+   "id": "C080",
+   "type": "company",
+   "name": "Dunhaven Mining",
+   "sector": "Mining",
+   "layer": 3,
+   "listed_sanctioned": false
+  }
+ ],
+ "edges": [
+  {
+   "src": "P01",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "P01",
+   "dst": "C003",
+   "rel": "owns",
+   "pct": 35
+  },
+  {
+   "src": "P01",
+   "dst": "C007",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "P01",
+   "dst": "C008",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "P01",
+   "dst": "C012",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "P01",
+   "dst": "C015",
+   "rel": "owns",
+   "pct": 8
+  },
+  {
+   "src": "P01",
+   "dst": "C024",
+   "rel": "owns",
+   "pct": 79
+  },
+  {
+   "src": "P02",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "P02",
+   "dst": "C006",
+   "rel": "owns",
+   "pct": 35
+  },
+  {
+   "src": "P03",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "P03",
+   "dst": "C002",
+   "rel": "owns",
+   "pct": 60
+  },
+  {
+   "src": "P04",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "P04",
+   "dst": "C034",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "P05",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "P05",
+   "dst": "C009",
+   "rel": "owns",
+   "pct": 15
+  },
+  {
+   "src": "P05",
+   "dst": "C021",
+   "rel": "owns",
+   "pct": 14
+  },
+  {
+   "src": "P06",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "P06",
+   "dst": "C003",
+   "rel": "owns",
+   "pct": 40
+  },
+  {
+   "src": "P07",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "P07",
+   "dst": "C012",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "P07",
+   "dst": "C013",
+   "rel": "owns",
+   "pct": 45
+  },
+  {
+   "src": "P08",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "P08",
+   "dst": "B04",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "P09",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "P09",
+   "dst": "C028",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "P09",
+   "dst": "B01",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "P09",
+   "dst": "B08",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "P10",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "P10",
+   "dst": "C030",
+   "rel": "owns",
+   "pct": 4
+  },
+  {
+   "src": "P11",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "P11",
+   "dst": "C015",
+   "rel": "owns",
+   "pct": 6
+  },
+  {
+   "src": "P11",
+   "dst": "C025",
+   "rel": "owns",
+   "pct": 67
+  },
+  {
+   "src": "P11",
+   "dst": "B03",
+   "rel": "owns",
+   "pct": 60
+  },
+  {
+   "src": "P12",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "P12",
+   "dst": "C005",
+   "rel": "owns",
+   "pct": 77
+  },
+  {
+   "src": "P12",
+   "dst": "C009",
+   "rel": "owns",
+   "pct": 85
+  },
+  {
+   "src": "P13",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "P14",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "P14",
+   "dst": "C011",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "P14",
+   "dst": "B05",
+   "rel": "owns",
+   "pct": 76
+  },
+  {
+   "src": "P15",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "P16",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "P16",
+   "dst": "C010",
+   "rel": "owns",
+   "pct": 59
+  },
+  {
+   "src": "P16",
+   "dst": "C030",
+   "rel": "owns",
+   "pct": 26
+  },
+  {
+   "src": "P17",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "P17",
+   "dst": "C024",
+   "rel": "owns",
+   "pct": 15
+  },
+  {
+   "src": "P18",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "P18",
+   "dst": "C001",
+   "rel": "owns",
+   "pct": 25
+  },
+  {
+   "src": "P18",
+   "dst": "C019",
+   "rel": "owns",
+   "pct": 20
+  },
+  {
+   "src": "P19",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "P19",
+   "dst": "B08",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "P20",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "P20",
+   "dst": "C016",
+   "rel": "owns",
+   "pct": 48
+  },
+  {
+   "src": "P21",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "P21",
+   "dst": "C001",
+   "rel": "owns",
+   "pct": 30
+  },
+  {
+   "src": "P21",
+   "dst": "C004",
+   "rel": "owns",
+   "pct": 49
+  },
+  {
+   "src": "P22",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "P22",
+   "dst": "C040",
+   "rel": "owns",
+   "pct": 51
+  },
+  {
+   "src": "P23",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "P23",
+   "dst": "C010",
+   "rel": "owns",
+   "pct": 41
+  },
+  {
+   "src": "P24",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "P24",
+   "dst": "C005",
+   "rel": "owns",
+   "pct": 23
+  },
+  {
+   "src": "P24",
+   "dst": "C011",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "P24",
+   "dst": "C016",
+   "rel": "owns",
+   "pct": 4
+  },
+  {
+   "src": "P24",
+   "dst": "C039",
+   "rel": "owns",
+   "pct": 57
+  },
+  {
+   "src": "P24",
+   "dst": "B03",
+   "rel": "owns",
+   "pct": 40
+  },
+  {
+   "src": "P24",
+   "dst": "B06",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "F01",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "F01",
+   "dst": "C017",
+   "rel": "owns",
+   "pct": 45
+  },
+  {
+   "src": "F01",
+   "dst": "C029",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "F01",
+   "dst": "C037",
+   "rel": "owns",
+   "pct": 2
+  },
+  {
+   "src": "F01",
+   "dst": "B02",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "B01",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "B01",
+   "dst": "C054",
+   "rel": "lends_to",
+   "amount_m": 75
+  },
+  {
+   "src": "B01",
+   "dst": "C030",
+   "rel": "lends_to",
+   "amount_m": 75
+  },
+  {
+   "src": "B01",
+   "dst": "C018",
+   "rel": "lends_to",
+   "amount_m": 15
+  },
+  {
+   "src": "B01",
+   "dst": "C061",
+   "rel": "lends_to",
+   "amount_m": 75
+  },
+  {
+   "src": "B01",
+   "dst": "C064",
+   "rel": "lends_to",
+   "amount_m": 20
+  },
+  {
+   "src": "B01",
+   "dst": "C072",
+   "rel": "lends_to",
+   "amount_m": 75
+  },
+  {
+   "src": "B01",
+   "dst": "C008",
+   "rel": "lends_to",
+   "amount_m": 15
+  },
+  {
+   "src": "B01",
+   "dst": "C017",
+   "rel": "lends_to",
+   "amount_m": 100
+  },
+  {
+   "src": "B01",
+   "dst": "C004",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "F02",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "F02",
+   "dst": "C014",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "F02",
+   "dst": "B07",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "F02",
+   "dst": "B10",
+   "rel": "owns",
+   "pct": 58
+  },
+  {
+   "src": "B02",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "B02",
+   "dst": "C077",
+   "rel": "lends_to",
+   "amount_m": 40
+  },
+  {
+   "src": "B02",
+   "dst": "C001",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B02",
+   "dst": "C021",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B02",
+   "dst": "C042",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "B02",
+   "dst": "C060",
+   "rel": "lends_to",
+   "amount_m": 15
+  },
+  {
+   "src": "B02",
+   "dst": "C073",
+   "rel": "lends_to",
+   "amount_m": 40
+  },
+  {
+   "src": "B02",
+   "dst": "C064",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B02",
+   "dst": "C038",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B02",
+   "dst": "C076",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "B02",
+   "dst": "C047",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "B02",
+   "dst": "C019",
+   "rel": "lends_to",
+   "amount_m": 75
+  },
+  {
+   "src": "B02",
+   "dst": "C003",
+   "rel": "lends_to",
+   "amount_m": 20
+  },
+  {
+   "src": "F03",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "F03",
+   "dst": "C013",
+   "rel": "owns",
+   "pct": 55
+  },
+  {
+   "src": "F03",
+   "dst": "C033",
+   "rel": "owns",
+   "pct": 53
+  },
+  {
+   "src": "B03",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "B03",
+   "dst": "C043",
+   "rel": "lends_to",
+   "amount_m": 15
+  },
+  {
+   "src": "B03",
+   "dst": "C013",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B03",
+   "dst": "C066",
+   "rel": "lends_to",
+   "amount_m": 20
+  },
+  {
+   "src": "B03",
+   "dst": "C062",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B03",
+   "dst": "C063",
+   "rel": "lends_to",
+   "amount_m": 15
+  },
+  {
+   "src": "F04",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "F04",
+   "dst": "C028",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "F04",
+   "dst": "B09",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "B04",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "B04",
+   "dst": "C013",
+   "rel": "lends_to",
+   "amount_m": 25
+  },
+  {
+   "src": "B04",
+   "dst": "C047",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B04",
+   "dst": "C044",
+   "rel": "lends_to",
+   "amount_m": 40
+  },
+  {
+   "src": "B04",
+   "dst": "C061",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B04",
+   "dst": "C068",
+   "rel": "lends_to",
+   "amount_m": 25
+  },
+  {
+   "src": "B04",
+   "dst": "C071",
+   "rel": "lends_to",
+   "amount_m": 100
+  },
+  {
+   "src": "B04",
+   "dst": "C027",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "F05",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "F05",
+   "dst": "C001",
+   "rel": "owns",
+   "pct": 45
+  },
+  {
+   "src": "F05",
+   "dst": "C035",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "B05",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "B05",
+   "dst": "C038",
+   "rel": "lends_to",
+   "amount_m": 100
+  },
+  {
+   "src": "B05",
+   "dst": "C046",
+   "rel": "lends_to",
+   "amount_m": 40
+  },
+  {
+   "src": "B05",
+   "dst": "C064",
+   "rel": "lends_to",
+   "amount_m": 20
+  },
+  {
+   "src": "B05",
+   "dst": "C052",
+   "rel": "lends_to",
+   "amount_m": 75
+  },
+  {
+   "src": "B05",
+   "dst": "C043",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "B05",
+   "dst": "C065",
+   "rel": "lends_to",
+   "amount_m": 40
+  },
+  {
+   "src": "B05",
+   "dst": "C035",
+   "rel": "lends_to",
+   "amount_m": 20
+  },
+  {
+   "src": "F06",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "F06",
+   "dst": "C002",
+   "rel": "owns",
+   "pct": 40
+  },
+  {
+   "src": "F06",
+   "dst": "C015",
+   "rel": "owns",
+   "pct": 86
+  },
+  {
+   "src": "F06",
+   "dst": "C039",
+   "rel": "owns",
+   "pct": 23
+  },
+  {
+   "src": "F06",
+   "dst": "B05",
+   "rel": "owns",
+   "pct": 24
+  },
+  {
+   "src": "B06",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "B06",
+   "dst": "C039",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B06",
+   "dst": "C017",
+   "rel": "lends_to",
+   "amount_m": 100
+  },
+  {
+   "src": "B06",
+   "dst": "C076",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "B06",
+   "dst": "C012",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B06",
+   "dst": "C006",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B06",
+   "dst": "C052",
+   "rel": "lends_to",
+   "amount_m": 25
+  },
+  {
+   "src": "B06",
+   "dst": "C071",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "F07",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "B07",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "B07",
+   "dst": "C006",
+   "rel": "lends_to",
+   "amount_m": 100
+  },
+  {
+   "src": "B07",
+   "dst": "C025",
+   "rel": "lends_to",
+   "amount_m": 100
+  },
+  {
+   "src": "B07",
+   "dst": "C061",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "B07",
+   "dst": "C078",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B07",
+   "dst": "C008",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "F08",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "F08",
+   "dst": "C004",
+   "rel": "owns",
+   "pct": 51
+  },
+  {
+   "src": "F08",
+   "dst": "C014",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "B08",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "B08",
+   "dst": "C077",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "B08",
+   "dst": "C011",
+   "rel": "lends_to",
+   "amount_m": 15
+  },
+  {
+   "src": "B08",
+   "dst": "C028",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B08",
+   "dst": "C006",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B08",
+   "dst": "C059",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "B08",
+   "dst": "C023",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "F09",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "F09",
+   "dst": "C003",
+   "rel": "owns",
+   "pct": 25
+  },
+  {
+   "src": "F09",
+   "dst": "C006",
+   "rel": "owns",
+   "pct": 65
+  },
+  {
+   "src": "F09",
+   "dst": "B10",
+   "rel": "owns",
+   "pct": 42
+  },
+  {
+   "src": "B09",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "B09",
+   "dst": "C018",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B09",
+   "dst": "C040",
+   "rel": "lends_to",
+   "amount_m": 40
+  },
+  {
+   "src": "B09",
+   "dst": "C072",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B09",
+   "dst": "C034",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B09",
+   "dst": "C039",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "B09",
+   "dst": "C024",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "B09",
+   "dst": "C054",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "F10",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "F10",
+   "dst": "C016",
+   "rel": "owns",
+   "pct": 48
+  },
+  {
+   "src": "B10",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "B10",
+   "dst": "C073",
+   "rel": "lends_to",
+   "amount_m": 10
+  },
+  {
+   "src": "B10",
+   "dst": "C067",
+   "rel": "lends_to",
+   "amount_m": 5
+  },
+  {
+   "src": "B10",
+   "dst": "C006",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "B10",
+   "dst": "C016",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "B10",
+   "dst": "C054",
+   "rel": "lends_to",
+   "amount_m": 150
+  },
+  {
+   "src": "B10",
+   "dst": "C074",
+   "rel": "lends_to",
+   "amount_m": 15
+  },
+  {
+   "src": "B10",
+   "dst": "C052",
+   "rel": "lends_to",
+   "amount_m": 75
+  },
+  {
+   "src": "B10",
+   "dst": "C058",
+   "rel": "lends_to",
+   "amount_m": 50
+  },
+  {
+   "src": "C001",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C001",
+   "dst": "C019",
+   "rel": "owns",
+   "pct": 30
+  },
+  {
+   "src": "C001",
+   "dst": "C027",
+   "rel": "owns",
+   "pct": 34
+  },
+  {
+   "src": "C001",
+   "dst": "C030",
+   "rel": "owns",
+   "pct": 70
+  },
+  {
+   "src": "C001",
+   "dst": "C045",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C002",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C002",
+   "dst": "C017",
+   "rel": "owns",
+   "pct": 55
+  },
+  {
+   "src": "C002",
+   "dst": "C021",
+   "rel": "owns",
+   "pct": 86
+  },
+  {
+   "src": "C002",
+   "dst": "C023",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C002",
+   "dst": "C025",
+   "rel": "owns",
+   "pct": 33
+  },
+  {
+   "src": "C002",
+   "dst": "C033",
+   "rel": "owns",
+   "pct": 47
+  },
+  {
+   "src": "C002",
+   "dst": "C036",
+   "rel": "owns",
+   "pct": 44
+  },
+  {
+   "src": "C002",
+   "dst": "C041",
+   "rel": "owns",
+   "pct": 62
+  },
+  {
+   "src": "C002",
+   "dst": "C049",
+   "rel": "owns",
+   "pct": 29
+  },
+  {
+   "src": "C003",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C003",
+   "dst": "C018",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C003",
+   "dst": "C023",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C003",
+   "dst": "C031",
+   "rel": "owns",
+   "pct": 52
+  },
+  {
+   "src": "C003",
+   "dst": "C035",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C003",
+   "dst": "C036",
+   "rel": "owns",
+   "pct": 19
+  },
+  {
+   "src": "C003",
+   "dst": "C040",
+   "rel": "owns",
+   "pct": 34
+  },
+  {
+   "src": "C003",
+   "dst": "C043",
+   "rel": "owns",
+   "pct": 73
+  },
+  {
+   "src": "C004",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C004",
+   "dst": "C037",
+   "rel": "owns",
+   "pct": 67
+  },
+  {
+   "src": "C004",
+   "dst": "C043",
+   "rel": "owns",
+   "pct": 27
+  },
+  {
+   "src": "C005",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C005",
+   "dst": "C053",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C005",
+   "dst": "C080",
+   "rel": "owns",
+   "pct": 51
+  },
+  {
+   "src": "C006",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C006",
+   "dst": "C047",
+   "rel": "owns",
+   "pct": 30
+  },
+  {
+   "src": "C006",
+   "dst": "C031",
+   "rel": "owns",
+   "pct": 48
+  },
+  {
+   "src": "C006",
+   "dst": "C032",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C006",
+   "dst": "C042",
+   "rel": "owns",
+   "pct": 34
+  },
+  {
+   "src": "C006",
+   "dst": "C046",
+   "rel": "owns",
+   "pct": 35
+  },
+  {
+   "src": "C006",
+   "dst": "C061",
+   "rel": "owns",
+   "pct": 57
+  },
+  {
+   "src": "C006",
+   "dst": "C062",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C006",
+   "dst": "C075",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C007",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C007",
+   "dst": "C019",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C007",
+   "dst": "C022",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C007",
+   "dst": "C027",
+   "rel": "owns",
+   "pct": 66
+  },
+  {
+   "src": "C007",
+   "dst": "C036",
+   "rel": "owns",
+   "pct": 37
+  },
+  {
+   "src": "C007",
+   "dst": "C042",
+   "rel": "owns",
+   "pct": 36
+  },
+  {
+   "src": "C008",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C008",
+   "dst": "C020",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C008",
+   "dst": "C074",
+   "rel": "owns",
+   "pct": 3
+  },
+  {
+   "src": "C009",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C009",
+   "dst": "C042",
+   "rel": "owns",
+   "pct": 30
+  },
+  {
+   "src": "C009",
+   "dst": "C046",
+   "rel": "owns",
+   "pct": 65
+  },
+  {
+   "src": "C010",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C010",
+   "dst": "C038",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C010",
+   "dst": "C040",
+   "rel": "owns",
+   "pct": 15
+  },
+  {
+   "src": "C010",
+   "dst": "C055",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C010",
+   "dst": "C058",
+   "rel": "owns",
+   "pct": 40
+  },
+  {
+   "src": "C011",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C011",
+   "dst": "C037",
+   "rel": "owns",
+   "pct": 31
+  },
+  {
+   "src": "C011",
+   "dst": "C064",
+   "rel": "owns",
+   "pct": 37
+  },
+  {
+   "src": "C012",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C012",
+   "dst": "C038",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C012",
+   "dst": "C071",
+   "rel": "owns",
+   "pct": 76
+  },
+  {
+   "src": "C012",
+   "dst": "C073",
+   "rel": "owns",
+   "pct": 25
+  },
+  {
+   "src": "C012",
+   "dst": "C074",
+   "rel": "owns",
+   "pct": 22
+  },
+  {
+   "src": "C013",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C013",
+   "dst": "C029",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C013",
+   "dst": "C044",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C013",
+   "dst": "C064",
+   "rel": "owns",
+   "pct": 30
+  },
+  {
+   "src": "C013",
+   "dst": "C072",
+   "rel": "owns",
+   "pct": 63
+  },
+  {
+   "src": "C013",
+   "dst": "C078",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C014",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C014",
+   "dst": "C022",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C014",
+   "dst": "C024",
+   "rel": "owns",
+   "pct": 6
+  },
+  {
+   "src": "C014",
+   "dst": "C026",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C014",
+   "dst": "C039",
+   "rel": "owns",
+   "pct": 20
+  },
+  {
+   "src": "C014",
+   "dst": "C073",
+   "rel": "owns",
+   "pct": 6
+  },
+  {
+   "src": "C015",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C016",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C016",
+   "dst": "C041",
+   "rel": "owns",
+   "pct": 38
+  },
+  {
+   "src": "C016",
+   "dst": "C063",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C017",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C017",
+   "dst": "C047",
+   "rel": "owns",
+   "pct": 70
+  },
+  {
+   "src": "C018",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C019",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C020",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C020",
+   "dst": "C048",
+   "rel": "owns",
+   "pct": 60
+  },
+  {
+   "src": "C020",
+   "dst": "C056",
+   "rel": "owns",
+   "pct": 53
+  },
+  {
+   "src": "C020",
+   "dst": "C066",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C020",
+   "dst": "C071",
+   "rel": "owns",
+   "pct": 24
+  },
+  {
+   "src": "C021",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C021",
+   "dst": "C048",
+   "rel": "owns",
+   "pct": 40
+  },
+  {
+   "src": "C022",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C022",
+   "dst": "C050",
+   "rel": "owns",
+   "pct": 18
+  },
+  {
+   "src": "C022",
+   "dst": "C054",
+   "rel": "owns",
+   "pct": 20
+  },
+  {
+   "src": "C022",
+   "dst": "C072",
+   "rel": "owns",
+   "pct": 31
+  },
+  {
+   "src": "C023",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C023",
+   "dst": "C054",
+   "rel": "owns",
+   "pct": 30
+  },
+  {
+   "src": "C023",
+   "dst": "C067",
+   "rel": "owns",
+   "pct": 44
+  },
+  {
+   "src": "C024",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C024",
+   "dst": "C053",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C024",
+   "dst": "C059",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C025",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C025",
+   "dst": "C052",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C025",
+   "dst": "C061",
+   "rel": "owns",
+   "pct": 16
+  },
+  {
+   "src": "C025",
+   "dst": "C070",
+   "rel": "owns",
+   "pct": 55
+  },
+  {
+   "src": "C026",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C027",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C028",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C028",
+   "dst": "C077",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C028",
+   "dst": "C080",
+   "rel": "owns",
+   "pct": 49
+  },
+  {
+   "src": "C029",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C029",
+   "dst": "C059",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C029",
+   "dst": "C070",
+   "rel": "owns",
+   "pct": 45
+  },
+  {
+   "src": "C030",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C030",
+   "dst": "C060",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C031",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C031",
+   "dst": "C061",
+   "rel": "owns",
+   "pct": 27
+  },
+  {
+   "src": "C031",
+   "dst": "C068",
+   "rel": "owns",
+   "pct": 83
+  },
+  {
+   "src": "C032",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C032",
+   "dst": "C076",
+   "rel": "owns",
+   "pct": 10
+  },
+  {
+   "src": "C033",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C033",
+   "dst": "C058",
+   "rel": "owns",
+   "pct": 60
+  },
+  {
+   "src": "C033",
+   "dst": "C067",
+   "rel": "owns",
+   "pct": 23
+  },
+  {
+   "src": "C034",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C034",
+   "dst": "C050",
+   "rel": "owns",
+   "pct": 15
+  },
+  {
+   "src": "C035",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C035",
+   "dst": "C060",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C035",
+   "dst": "C079",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C036",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C036",
+   "dst": "C049",
+   "rel": "owns",
+   "pct": 71
+  },
+  {
+   "src": "C036",
+   "dst": "C063",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C036",
+   "dst": "C069",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C037",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C037",
+   "dst": "C051",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C037",
+   "dst": "C076",
+   "rel": "owns",
+   "pct": 90
+  },
+  {
+   "src": "C038",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C038",
+   "dst": "C068",
+   "rel": "owns",
+   "pct": 17
+  },
+  {
+   "src": "C039",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C040",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C040",
+   "dst": "C054",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C041",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C041",
+   "dst": "C072",
+   "rel": "owns",
+   "pct": 6
+  },
+  {
+   "src": "C041",
+   "dst": "C074",
+   "rel": "owns",
+   "pct": 75
+  },
+  {
+   "src": "C042",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C042",
+   "dst": "C057",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C042",
+   "dst": "C065",
+   "rel": "owns",
+   "pct": 100
+  },
+  {
+   "src": "C042",
+   "dst": "C067",
+   "rel": "owns",
+   "pct": 33
+  },
+  {
+   "src": "C042",
+   "dst": "C075",
+   "rel": "owns",
+   "pct": 50
+  },
+  {
+   "src": "C043",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C043",
+   "dst": "C050",
+   "rel": "owns",
+   "pct": 67
+  },
+  {
+   "src": "C043",
+   "dst": "C073",
+   "rel": "owns",
+   "pct": 69
+  },
+  {
+   "src": "C044",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C045",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C045",
+   "dst": "C056",
+   "rel": "owns",
+   "pct": 47
+  },
+  {
+   "src": "C046",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C046",
+   "dst": "C064",
+   "rel": "owns",
+   "pct": 33
+  },
+  {
+   "src": "C047",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C048",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C049",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C050",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C051",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C052",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C053",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C054",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C055",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C056",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C057",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C058",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C059",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C060",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C061",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C062",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C063",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C064",
+   "dst": "K04",
+   "rel": "based_in"
+  },
+  {
+   "src": "C065",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C066",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C067",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C068",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C069",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C070",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C071",
+   "dst": "K02",
+   "rel": "based_in"
+  },
+  {
+   "src": "C072",
+   "dst": "K07",
+   "rel": "based_in"
+  },
+  {
+   "src": "C073",
+   "dst": "K05",
+   "rel": "based_in"
+  },
+  {
+   "src": "C074",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C075",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C076",
+   "dst": "K06",
+   "rel": "based_in"
+  },
+  {
+   "src": "C077",
+   "dst": "K08",
+   "rel": "based_in"
+  },
+  {
+   "src": "C078",
+   "dst": "K03",
+   "rel": "based_in"
+  },
+  {
+   "src": "C079",
+   "dst": "K01",
+   "rel": "based_in"
+  },
+  {
+   "src": "C080",
+   "dst": "K05",
+   "rel": "based_in"
+  }
+ ]
+}

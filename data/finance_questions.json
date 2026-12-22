@@ -1,0 +1,911 @@
+[
+ {
+  "id": "fin-001",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Marmore Software?",
+  "answer_type": "set",
+  "expected": [
+   "C002",
+   "C003",
+   "C007"
+  ],
+  "expected_names": [
+   "Sarbury Holdings",
+   "Oakcroft Group",
+   "Elmvale Holdings"
+  ],
+  "mentions": [
+   "Marmore Software"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-002",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Zelhaven Shipping?",
+  "answer_type": "set",
+  "expected": [
+   "C012",
+   "C014",
+   "C043"
+  ],
+  "expected_names": [
+   "Cormere Group",
+   "Talholm Holdings",
+   "Vermere Shipping"
+  ],
+  "mentions": [
+   "Zelhaven Shipping"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-003",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Vermere Shipping?",
+  "answer_type": "set",
+  "expected": [
+   "C003",
+   "C004"
+  ],
+  "expected_names": [
+   "Oakcroft Group",
+   "Corford Holdings"
+  ],
+  "mentions": [
+   "Vermere Shipping"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-004",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Fenwood Mining?",
+  "answer_type": "set",
+  "expected": [
+   "C013",
+   "C022",
+   "C041"
+  ],
+  "expected_names": [
+   "Talmore Holdings",
+   "Grebury Energy",
+   "Talvale Foods"
+  ],
+  "mentions": [
+   "Fenwood Mining"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-005",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Fenwood Mining?",
+  "answer_type": "set",
+  "expected": [
+   "B01",
+   "B09"
+  ],
+  "expected_names": [
+   "Fenwick Bank",
+   "Oakstone Bank"
+  ],
+  "mentions": [
+   "Fenwood Mining"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-006",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Belbridge Logistics?",
+  "answer_type": "set",
+  "expected": [
+   "B02",
+   "B08"
+  ],
+  "expected_names": [
+   "Wynvale Bank",
+   "Corholm Bank"
+  ],
+  "mentions": [
+   "Belbridge Logistics"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-007",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Zelstone Telecom?",
+  "answer_type": "set",
+  "expected": [
+   "B06",
+   "B09"
+  ],
+  "expected_names": [
+   "Belholm Bank",
+   "Oakstone Bank"
+  ],
+  "mentions": [
+   "Zelstone Telecom"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-008",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Talmore Holdings?",
+  "answer_type": "set",
+  "expected": [
+   "B03",
+   "B04"
+  ],
+  "expected_names": [
+   "Corcroft Bank",
+   "Sarstone Bank"
+  ],
+  "mentions": [
+   "Talmore Holdings"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-009",
+  "template": "country",
+  "difficulty": "easy",
+  "question": "In which country is Junbury Software incorporated?",
+  "answer_type": "set",
+  "expected": [
+   "K05"
+  ],
+  "expected_names": [
+   "Ireland"
+  ],
+  "mentions": [
+   "Junbury Software"
+  ],
+  "key_tools": [
+   "get_neighbors",
+   "get_entity"
+  ]
+ },
+ {
+  "id": "fin-010",
+  "template": "country",
+  "difficulty": "easy",
+  "question": "In which country is Brammere Retail incorporated?",
+  "answer_type": "set",
+  "expected": [
+   "K05"
+  ],
+  "expected_names": [
+   "Ireland"
+  ],
+  "mentions": [
+   "Brammere Retail"
+  ],
+  "key_tools": [
+   "get_neighbors",
+   "get_entity"
+  ]
+ },
+ {
+  "id": "fin-011",
+  "template": "country",
+  "difficulty": "easy",
+  "question": "In which country is Corwood Pharma incorporated?",
+  "answer_type": "set",
+  "expected": [
+   "K01"
+  ],
+  "expected_names": [
+   "United Kingdom"
+  ],
+  "mentions": [
+   "Corwood Pharma"
+  ],
+  "key_tools": [
+   "get_neighbors",
+   "get_entity"
+  ]
+ },
+ {
+  "id": "fin-012",
+  "template": "fund_holdings",
+  "difficulty": "easy",
+  "question": "Which companies does Belwood Capital directly hold shares in?",
+  "answer_type": "set",
+  "expected": [
+   "C013",
+   "C033"
+  ],
+  "expected_names": [
+   "Talmore Holdings",
+   "Calholm Foods"
+  ],
+  "mentions": [
+   "Belwood Capital"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-013",
+  "template": "fund_holdings",
+  "difficulty": "easy",
+  "question": "Which companies does Lunford Capital directly hold shares in?",
+  "answer_type": "set",
+  "expected": [
+   "B02",
+   "C017",
+   "C029",
+   "C037"
+  ],
+  "expected_names": [
+   "Wynvale Bank",
+   "Holfield Logistics",
+   "Yorstone Foods",
+   "Dalstone Energy"
+  ],
+  "mentions": [
+   "Lunford Capital"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-014",
+  "template": "fund_holdings",
+  "difficulty": "easy",
+  "question": "Which companies does Greford Capital directly hold shares in?",
+  "answer_type": "set",
+  "expected": [
+   "B09",
+   "C028"
+  ],
+  "expected_names": [
+   "Oakstone Bank",
+   "Talmere Shipping"
+  ],
+  "mentions": [
+   "Greford Capital"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-015",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Corford Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C037",
+   "C051",
+   "C076"
+  ],
+  "expected_names": [
+   "Dalstone Energy",
+   "Dunton Logistics",
+   "Oakbridge Shipping"
+  ],
+  "mentions": [
+   "Corford Holdings"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-016",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Sarbury Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C017",
+   "C021",
+   "C041",
+   "C047",
+   "C074"
+  ],
+  "expected_names": [
+   "Holfield Logistics",
+   "Jungate Pharma",
+   "Talvale Foods",
+   "Sarwick Logistics",
+   "Hartgate Foods"
+  ],
+  "mentions": [
+   "Sarbury Holdings"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-017",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Holwood Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C020",
+   "C048",
+   "C056",
+   "C066"
+  ],
+  "expected_names": [
+   "Elmfield Telecom",
+   "Oakfield Construction",
+   "Calmore Pharma",
+   "Junbury Software"
+  ],
+  "mentions": [
+   "Holwood Holdings"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-018",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Vermere Shipping. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C050",
+   "C073"
+  ],
+  "expected_names": [
+   "Pengate Software",
+   "Zelhaven Shipping"
+  ],
+  "mentions": [
+   "Vermere Shipping"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-019",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Dalmere Group. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C030",
+   "C045"
+  ],
+  "expected_names": [
+   "Galwick Construction",
+   "Quillholm Telecom"
+  ],
+  "mentions": [
+   "Dalmere Group"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-020",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Zelhaven Shipping does Umar Zoller effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   30.13
+  ],
+  "expected_names": [
+   30.13
+  ],
+  "mentions": [
+   "Umar Zoller",
+   "Zelhaven Shipping"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-021",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Quillmore Pharma does Celine Petrakis effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   23.45
+  ],
+  "expected_names": [
+   23.45
+  ],
+  "mentions": [
+   "Celine Petrakis",
+   "Quillmore Pharma"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-022",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Dalcroft Foods does Oakbury Capital effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   44.2
+  ],
+  "expected_names": [
+   44.2
+  ],
+  "mentions": [
+   "Oakbury Capital",
+   "Dalcroft Foods"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-023",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Brammere Retail does Sarbury Holdings effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   5.28
+  ],
+  "expected_names": [
+   5.28
+  ],
+  "mentions": [
+   "Sarbury Holdings",
+   "Brammere Retail"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-024",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Kesmore Energy does Elmvale Holdings effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   26.27
+  ],
+  "expected_names": [
+   26.27
+  ],
+  "mentions": [
+   "Elmvale Holdings",
+   "Kesmore Energy"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-025",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Fenwick Bank lends to are incorporated in the United States?",
+  "answer_type": "set",
+  "expected": [
+   "C018",
+   "C072"
+  ],
+  "expected_names": [
+   "Belfield Retail",
+   "Fenwood Mining"
+  ],
+  "mentions": [
+   "Fenwick Bank",
+   "United States"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-026",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Fenwick Bank lends to are incorporated in Ireland?",
+  "answer_type": "set",
+  "expected": [
+   "C030",
+   "C061"
+  ],
+  "expected_names": [
+   "Galwick Construction",
+   "Brammere Retail"
+  ],
+  "mentions": [
+   "Fenwick Bank",
+   "Ireland"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-027",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Corcroft Bank lends to are incorporated in Singapore?",
+  "answer_type": "set",
+  "expected": [
+   "C063"
+  ],
+  "expected_names": [
+   "Quillgate Shipping"
+  ],
+  "mentions": [
+   "Corcroft Bank",
+   "Singapore"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-028",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Sarstone Bank lends to are incorporated in Germany?",
+  "answer_type": "set",
+  "expected": [
+   "C044",
+   "C071"
+  ],
+  "expected_names": [
+   "Holford Shipping",
+   "Dunvale Construction"
+  ],
+  "mentions": [
+   "Sarstone Bank",
+   "Germany"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-029",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Vermere Shipping defaults, which banks are exposed because they lend to Vermere Shipping or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B02",
+   "B03",
+   "B05",
+   "B10"
+  ],
+  "expected_names": [
+   "Wynvale Bank",
+   "Corcroft Bank",
+   "Marcroft Bank",
+   "Ivovale Bank"
+  ],
+  "mentions": [
+   "Vermere Shipping"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-030",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Dalmere Group defaults, which banks are exposed because they lend to Dalmere Group or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B01",
+   "B02"
+  ],
+  "expected_names": [
+   "Fenwick Bank",
+   "Wynvale Bank"
+  ],
+  "mentions": [
+   "Dalmere Group"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-031",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Dalcroft Foods defaults, which banks are exposed because they lend to Dalcroft Foods or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B04"
+  ],
+  "expected_names": [
+   "Sarstone Bank"
+  ],
+  "mentions": [
+   "Dalcroft Foods"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-032",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Holfield Logistics defaults, which banks are exposed because they lend to Holfield Logistics or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B01",
+   "B02",
+   "B04",
+   "B06"
+  ],
+  "expected_names": [
+   "Fenwick Bank",
+   "Wynvale Bank",
+   "Sarstone Bank",
+   "Belholm Bank"
+  ],
+  "mentions": [
+   "Holfield Logistics"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-033",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Talvale Foods defaults, which banks are exposed because they lend to Talvale Foods or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B10"
+  ],
+  "expected_names": [
+   "Ivovale Bank"
+  ],
+  "mentions": [
+   "Talvale Foods"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-034",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Dalmere Group sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Dalmere Group"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-035",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Sarwick Logistics sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Sarwick Logistics"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-036",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Talford Pharma sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Talford Pharma"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-037",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Oakfield Construction sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Oakfield Construction"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-038",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Belfield Retail sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "no"
+  ],
+  "expected_names": [
+   "no"
+  ],
+  "mentions": [
+   "Belfield Retail"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-039",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Corford Holdings sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "no"
+  ],
+  "expected_names": [
+   "no"
+  ],
+  "mentions": [
+   "Corford Holdings"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-040",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Corton Telecom sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "no"
+  ],
+  "expected_names": [
+   "no"
+  ],
+  "mentions": [
+   "Corton Telecom"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-041",
+  "template": "sanctioned_borrowers",
+  "difficulty": "hard",
+  "question": "Which of the companies that Fenwick Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+  "answer_type": "set",
+  "expected": [
+   "C017",
+   "C030"
+  ],
+  "expected_names": [
+   "Holfield Logistics",
+   "Galwick Construction"
+  ],
+  "mentions": [
+   "Fenwick Bank"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-042",
+  "template": "sanctioned_borrowers",
+  "difficulty": "hard",
+  "question": "Which of the companies that Wynvale Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+  "answer_type": "set",
+  "expected": [
+   "C001",
+   "C019",
+   "C021",
+   "C047",
+   "C060"
+  ],
+  "expected_names": [
+   "Dalmere Group",
+   "Talford Pharma",
+   "Jungate Pharma",
+   "Sarwick Logistics",
+   "Talwood Mining"
+  ],
+  "mentions": [
+   "Wynvale Bank"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-043",
+  "template": "sanctioned_borrowers",
+  "difficulty": "hard",
+  "question": "Which of the companies that Marcroft Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+  "answer_type": "set",
+  "expected": [],
+  "expected_names": [],
+  "mentions": [
+   "Marcroft Bank"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ }
+]

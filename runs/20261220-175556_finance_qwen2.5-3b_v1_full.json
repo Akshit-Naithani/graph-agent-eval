@@ -1,0 +1,286 @@
+{
+ "meta": {
+  "run_id": "20261220-175556_finance_qwen2.5-3b_v1_full",
+  "timestamp": "2026-12-20T17:55:56",
+  "domain": "finance",
+  "model": "qwen2.5:3b",
+  "prompt_version": "v1",
+  "prompt_sha": "3cd8b9fea72d",
+  "toolset": "full",
+  "tools": [
+   "find_entity",
+   "get_entity",
+   "get_neighbors",
+   "subsidiaries",
+   "effective_ownership",
+   "sanctions_check"
+  ],
+  "max_steps": 10,
+  "json_mode": false,
+  "think": null,
+  "temperature": 0.0,
+  "num_ctx": 8192,
+  "seed": 42,
+  "graph_sha": "d7eb240eb555",
+  "questions_sha": "42998a2bfcb5",
+  "n_questions": 3,
+  "subset": true,
+  "git_commit": null,
+  "engine_version": "0.21.2",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "tag": "",
+  "interrupted": false,
+  "duration_s": 52.5
+ },
+ "system_prompt": "You are an analyst assistant answering questions about a database of companies, funds, banks, people and countries. The database records who owns shares in whom (with percentages), which banks lend to which companies, where each entity is incorporated, and which entities are on the sanctions list.\n\nYou cannot see the database. You must use tools to look things up. Do not answer from memory.\n\nTOOLS\n- find_entity: Search entities by name. Returns up to 5 matches with exact names, ids and types.\n  args: {\"name\": <full or partial name>}\n- get_entity: Details of one entity: type, country, sector, and whether it is directly on the sanctions list.\n  args: {\"entity\": <exact entity name or id>}\n- get_neighbors: Directly connected entities. owners = who owns shares in it (with %); holdings = what it owns shares in (with %); lenders = banks lending to it (GBP m); borrowers = companies a bank lends to; country = where it is incorporated.\n  args: {\"entity\": <exact entity name or id>, \"relation\": <one of: owners, holdings, lenders, borrowers, country>}\n- subsidiaries: All subsidiaries of an entity: companies it owns more than 50% of, plus their subsidiaries, recursively.\n  args: {\"entity\": <exact entity name or id>}\n- effective_ownership: Total effective % of target held by owner, multiplying % along every ownership chain and adding the chains.\n  args: {\"owner\": <exact entity name or id>, \"target\": <exact entity name or id>}\n- sanctions_check: Sanctions status under the 50% rule: whether it is listed, whether it is sanctioned under the rule, and the % held by sanctioned owners.\n  args: {\"entity\": <exact entity name or id>}\n\nHOW TO REPLY\nEvery reply must be exactly one JSON object and nothing else.\nTo call a tool:\n{\"tool\": \"<tool name>\", \"args\": {<arguments>}}\nWhen you know the answer:\n{\"answer\": [<items>], \"explanation\": \"<one short sentence>\"}",
+ "summary": {
+  "n": 3,
+  "accuracy": 0.0,
+  "mean_f1": 0.0,
+  "mean_precision": 1.0,
+  "mean_recall": 0.0,
+  "strict_json_rate": 1.0,
+  "recovered_json_rate": 1.0,
+  "answered_rate": 1.0,
+  "mean_steps": 1.0,
+  "step_limit_hits": 0,
+  "invalid_tool_calls": 0,
+  "entity_not_found": 0,
+  "hallucinated_answer_items": 0,
+  "repeated_calls": 0,
+  "errors": 0,
+  "mean_latency_s": 17.43876590000582,
+  "p95_latency_s": 46.45448980000219,
+  "total_completion_tokens": 81,
+  "by_difficulty": {
+   "easy": {
+    "n": 3,
+    "accuracy": 0.0,
+    "mean_f1": 0.0
+   }
+  },
+  "by_template": {
+   "direct_owners": {
+    "n": 3,
+    "accuracy": 0.0,
+    "mean_f1": 0.0
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "fin-001",
+   "template": "direct_owners",
+   "difficulty": "easy",
+   "question": "Who directly owns shares in Marmore Software?",
+   "answer_type": "set",
+   "expected": [
+    "C002",
+    "C003",
+    "C007"
+   ],
+   "expected_names": [
+    "Sarbury Holdings",
+    "Oakcroft Group",
+    "Elmvale Holdings"
+   ],
+   "mentions": [
+    "Marmore Software"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [],
+    "explanation": "There is no entity named 'Marmore Software' found in the database.",
+    "steps": 1,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 1,
+    "strict_json": 1,
+    "recovered_json": 1,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 46.4544700000115,
+    "prompt_tokens": 499,
+    "completion_tokens": 27,
+    "latency_s": 46.45448980000219,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Who directly owns shares in Marmore Software?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [], \"explanation\": \"There is no entity named 'Marmore Software' found in the database.\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "hallucinated": [],
+    "predicted": [],
+    "missing": [
+     "C002",
+     "C003",
+     "C007"
+    ],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-002",
+   "template": "direct_owners",
+   "difficulty": "easy",
+   "question": "Who directly owns shares in Zelhaven Shipping?",
+   "answer_type": "set",
+   "expected": [
+    "C012",
+    "C014",
+    "C043"
+   ],
+   "expected_names": [
+    "Cormere Group",
+    "Talholm Holdings",
+    "Vermere Shipping"
+   ],
+   "mentions": [
+    "Zelhaven Shipping"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [],
+    "explanation": "There are no exact matches for 'Zelhaven Shipping' in the database.",
+    "steps": 1,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 1,
+    "strict_json": 1,
+    "recovered_json": 1,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 3.025699700010591,
+    "prompt_tokens": 499,
+    "completion_tokens": 27,
+    "latency_s": 3.0257150000106776,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Who directly owns shares in Zelhaven Shipping?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [], \"explanation\": \"There are no exact matches for 'Zelhaven Shipping' in the database.\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "hallucinated": [],
+    "predicted": [],
+    "missing": [
+     "C012",
+     "C014",
+     "C043"
+    ],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-003",
+   "template": "direct_owners",
+   "difficulty": "easy",
+   "question": "Who directly owns shares in Vermere Shipping?",
+   "answer_type": "set",
+   "expected": [
+    "C003",
+    "C004"
+   ],
+   "expected_names": [
+    "Oakcroft Group",
+    "Corford Holdings"
+   ],
+   "mentions": [
+    "Vermere Shipping"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [],
+    "explanation": "There is no entity named 'Vermere Shipping' in the provided database.",
+    "steps": 1,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 1,
+    "strict_json": 1,
+    "recovered_json": 1,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 2.8360768999991706,
+    "prompt_tokens": 498,
+    "completion_tokens": 27,
+    "latency_s": 2.836092900004587,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Who directly owns shares in Vermere Shipping?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [], \"explanation\": \"There is no entity named 'Vermere Shipping' in the provided database.\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "hallucinated": [],
+    "predicted": [],
+    "missing": [
+     "C003",
+     "C004"
+    ],
+    "extra": [],
+    "no_answer": false
+   }
+  }
+ ]
+}

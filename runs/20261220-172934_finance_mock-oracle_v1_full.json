@@ -1,0 +1,3974 @@
+{
+ "meta": {
+  "run_id": "20261220-172934_finance_mock-oracle_v1_full",
+  "timestamp": "2026-12-20T17:29:34",
+  "domain": "finance",
+  "model": "mock-oracle",
+  "prompt_version": "v1",
+  "prompt_sha": "3cd8b9fea72d",
+  "toolset": "full",
+  "tools": [
+   "find_entity",
+   "get_entity",
+   "get_neighbors",
+   "subsidiaries",
+   "effective_ownership",
+   "sanctions_check"
+  ],
+  "max_steps": 10,
+  "json_mode": false,
+  "think": null,
+  "temperature": 0.0,
+  "num_ctx": 8192,
+  "seed": 42,
+  "graph_sha": "d7eb240eb555",
+  "questions_sha": "42998a2bfcb5",
+  "n_questions": 43,
+  "subset": false,
+  "git_commit": null,
+  "engine_version": "mock",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "tag": "",
+  "interrupted": false,
+  "duration_s": 1.4
+ },
+ "system_prompt": "You are an analyst assistant answering questions about a database of companies, funds, banks, people and countries. The database records who owns shares in whom (with percentages), which banks lend to which companies, where each entity is incorporated, and which entities are on the sanctions list.\n\nYou cannot see the database. You must use tools to look things up. Do not answer from memory.\n\nTOOLS\n- find_entity: Search entities by name. Returns up to 5 matches with exact names, ids and types.\n  args: {\"name\": <full or partial name>}\n- get_entity: Details of one entity: type, country, sector, and whether it is directly on the sanctions list.\n  args: {\"entity\": <exact entity name or id>}\n- get_neighbors: Directly connected entities. owners = who owns shares in it (with %); holdings = what it owns shares in (with %); lenders = banks lending to it (GBP m); borrowers = companies a bank lends to; country = where it is incorporated.\n  args: {\"entity\": <exact entity name or id>, \"relation\": <one of: owners, holdings, lenders, borrowers, country>}\n- subsidiaries: All subsidiaries of an entity: companies it owns more than 50% of, plus their subsidiaries, recursively.\n  args: {\"entity\": <exact entity name or id>}\n- effective_ownership: Total effective % of target held by owner, multiplying % along every ownership chain and adding the chains.\n  args: {\"owner\": <exact entity name or id>, \"target\": <exact entity name or id>}\n- sanctions_check: Sanctions status under the 50% rule: whether it is listed, whether it is sanctioned under the rule, and the % held by sanctioned owners.\n  args: {\"entity\": <exact entity name or id>}\n\nHOW TO REPLY\nEvery reply must be exactly one JSON object and nothing else.\nTo call a tool:\n{\"tool\": \"<tool name>\", \"args\": {<arguments>}}\nWhen you know the answer:\n{\"answer\": [<items>], \"explanation\": \"<one short sentence>\"}",
+ "summary": {
+  "n": 43,
+  "accuracy": 1.0,
+  "mean_f1": 1.0,
+  "mean_precision": 1.0,
+  "mean_recall": 1.0,
+  "strict_json_rate": 1.0,
+  "recovered_json_rate": 1.0,
+  "answered_rate": 1.0,
+  "mean_steps": 2.0,
+  "step_limit_hits": 0,
+  "invalid_tool_calls": 0,
+  "entity_not_found": 0,
+  "hallucinated_answer_items": 0,
+  "repeated_calls": 0,
+  "errors": 0,
+  "mean_latency_s": 0.030488306976960387,
+  "p95_latency_s": 0.0316158999921754,
+  "total_completion_tokens": 0,
+  "by_difficulty": {
+   "easy": {
+    "n": 14,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "medium": {
+    "n": 14,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "hard": {
+    "n": 15,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   }
+  },
+  "by_template": {
+   "borrowers_in_country": {
+    "n": 4,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "country": {
+    "n": 3,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "direct_owners": {
+    "n": 4,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "effective_ownership": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "exposure": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "fund_holdings": {
+    "n": 3,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "lenders": {
+    "n": 4,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "sanctioned_borrowers": {
+    "n": 3,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "sanctions": {
+    "n": 7,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   },
+   "subsidiaries": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_f1": 1.0
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "fin-001",
+   "template": "direct_owners",
+   "difficulty": "easy",
+   "question": "Who directly owns shares in Marmore Software?",
+   "answer_type": "set",
+   "expected": [
+    "C002",
+    "C003",
+    "C007"
+   ],
+   "expected_names": [
+    "Sarbury Holdings",
+    "Oakcroft Group",
+    "Elmvale Holdings"
+   ],
+   "mentions": [
+    "Marmore Software"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Sarbury Holdings",
+     "Oakcroft Group",
+     "Elmvale Holdings"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Marmore Software"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Marmore Software\", \"id\": \"C036\", \"type\": \"company\"}, {\"name\": \"Hartwood Software\", \"id\": \"C068\", \"type\": \"company\"}, {\"name\": \"Yorbury Software\", \"id\": \"C057\", \"type\": \"company\"}, {\"name\": \"Pengate Software\", \"id\": \"C050\", \"type\": \"company\"}, {\"name\": \"Kesvale Software\", \"id\":..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.015918399978545494,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.01711690000956878,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Who directly owns shares in Marmore Software?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Marmore Software\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Marmore Software\", \"id\": \"C036\", \"type\": \"company\"}, {\"name\": \"Hartwood Software\", \"id\": \"C068\", \"type\": \"company\"}, {\"name\": \"Yorbury Software\", \"id\": \"C057\", \"type\": \"company\"}, {\"name\": \"Pengate Software\", \"id\": \"C050\", \"type\": \"company\"}, {\"name\": \"Kesvale Software\", \"id\": \"C054\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Sarbury Holdings\", \"Oakcroft Group\", \"Elmvale Holdings\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C002",
+     "C003",
+     "C007"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-002",
+   "template": "direct_owners",
+   "difficulty": "easy",
+   "question": "Who directly owns shares in Zelhaven Shipping?",
+   "answer_type": "set",
+   "expected": [
+    "C012",
+    "C014",
+    "C043"
+   ],
+   "expected_names": [
+    "Cormere Group",
+    "Talholm Holdings",
+    "Vermere Shipping"
+   ],
+   "mentions": [
+    "Zelhaven Shipping"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Cormere Group",
+     "Talholm Holdings",
+     "Vermere Shipping"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Zelhaven Shipping"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Ulton Shipping\", \"id\": \"C067\", \"type\": \"company\"}, {\"name\": \"Quillgate Shipping\", \"id\": \"C063\", \"type\": \"company\"}, {\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\":..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030626000007032417,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0316158999921754,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Who directly owns shares in Zelhaven Shipping?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Zelhaven Shipping\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Ulton Shipping\", \"id\": \"C067\", \"type\": \"company\"}, {\"name\": \"Quillgate Shipping\", \"id\": \"C063\", \"type\": \"company\"}, {\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\": \"C034\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Cormere Group\", \"Talholm Holdings\", \"Vermere Shipping\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C012",
+     "C014",
+     "C043"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-003",
+   "template": "direct_owners",
+   "difficulty": "easy",
+   "question": "Who directly owns shares in Vermere Shipping?",
+   "answer_type": "set",
+   "expected": [
+    "C003",
+    "C004"
+   ],
+   "expected_names": [
+    "Oakcroft Group",
+    "Corford Holdings"
+   ],
+   "mentions": [
+    "Vermere Shipping"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Oakcroft Group",
+     "Corford Holdings"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Vermere Shipping"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\": \"C034\", \"type\": \"company\"}, {\"name\": \"Talmere Shipping\", \"id\": \"C028\", \"type\": \"company\"}, {\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Roscroft Shipping\", \"id\"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029452800008584745,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03046689998882357,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Who directly owns shares in Vermere Shipping?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Vermere Shipping\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\": \"C034\", \"type\": \"company\"}, {\"name\": \"Talmere Shipping\", \"id\": \"C028\", \"type\": \"company\"}, {\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Roscroft Shipping\", \"id\": \"C070\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Oakcroft Group\", \"Corford Holdings\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C003",
+     "C004"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-004",
+   "template": "direct_owners",
+   "difficulty": "easy",
+   "question": "Who directly owns shares in Fenwood Mining?",
+   "answer_type": "set",
+   "expected": [
+    "C013",
+    "C022",
+    "C041"
+   ],
+   "expected_names": [
+    "Talmore Holdings",
+    "Grebury Energy",
+    "Talvale Foods"
+   ],
+   "mentions": [
+    "Fenwood Mining"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Talmore Holdings",
+     "Grebury Energy",
+     "Talvale Foods"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Fenwood Mining"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Fenwood Mining\", \"id\": \"C072\", \"type\": \"company\"}, {\"name\": \"Talwood Mining\", \"id\": \"C060\", \"type\": \"company\"}, {\"name\": \"Dunhaven Mining\", \"id\": \"C080\", \"type\": \"company\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029782300000078976,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030969900006311946,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Who directly owns shares in Fenwood Mining?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Fenwood Mining\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Fenwood Mining\", \"id\": \"C072\", \"type\": \"company\"}, {\"name\": \"Talwood Mining\", \"id\": \"C060\", \"type\": \"company\"}, {\"name\": \"Dunhaven Mining\", \"id\": \"C080\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Talmore Holdings\", \"Grebury Energy\", \"Talvale Foods\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C013",
+     "C022",
+     "C041"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-005",
+   "template": "lenders",
+   "difficulty": "easy",
+   "question": "Which banks lend directly to Fenwood Mining?",
+   "answer_type": "set",
+   "expected": [
+    "B01",
+    "B09"
+   ],
+   "expected_names": [
+    "Fenwick Bank",
+    "Oakstone Bank"
+   ],
+   "mentions": [
+    "Fenwood Mining"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Fenwick Bank",
+     "Oakstone Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Fenwood Mining"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Fenwood Mining\", \"id\": \"C072\", \"type\": \"company\"}, {\"name\": \"Talwood Mining\", \"id\": \"C060\", \"type\": \"company\"}, {\"name\": \"Dunhaven Mining\", \"id\": \"C080\", \"type\": \"company\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029453199997078627,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03070399998978246,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which banks lend directly to Fenwood Mining?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Fenwood Mining\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Fenwood Mining\", \"id\": \"C072\", \"type\": \"company\"}, {\"name\": \"Talwood Mining\", \"id\": \"C060\", \"type\": \"company\"}, {\"name\": \"Dunhaven Mining\", \"id\": \"C080\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Fenwick Bank\", \"Oakstone Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B01",
+     "B09"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-006",
+   "template": "lenders",
+   "difficulty": "easy",
+   "question": "Which banks lend directly to Belbridge Logistics?",
+   "answer_type": "set",
+   "expected": [
+    "B02",
+    "B08"
+   ],
+   "expected_names": [
+    "Wynvale Bank",
+    "Corholm Bank"
+   ],
+   "mentions": [
+    "Belbridge Logistics"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Wynvale Bank",
+     "Corholm Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Belbridge Logistics"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Belbridge Logistics\", \"id\": \"C077\", \"type\": \"company\"}, {\"name\": \"Elmford Logistics\", \"id\": \"C025\", \"type\": \"company\"}, {\"name\": \"Holfield Logistics\", \"id\": \"C017\", \"type\": \"company\"}, {\"name\": \"Sarwick Logistics\", \"id\": \"C047\", \"type\": \"company\"}, {\"name\": \"Grehaven Logistics..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029221999997389503,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030840699997497723,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which banks lend directly to Belbridge Logistics?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Belbridge Logistics\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Belbridge Logistics\", \"id\": \"C077\", \"type\": \"company\"}, {\"name\": \"Elmford Logistics\", \"id\": \"C025\", \"type\": \"company\"}, {\"name\": \"Holfield Logistics\", \"id\": \"C017\", \"type\": \"company\"}, {\"name\": \"Sarwick Logistics\", \"id\": \"C047\", \"type\": \"company\"}, {\"name\": \"Grehaven Logistics\", \"id\": \"C042\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Wynvale Bank\", \"Corholm Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B02",
+     "B08"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-007",
+   "template": "lenders",
+   "difficulty": "easy",
+   "question": "Which banks lend directly to Zelstone Telecom?",
+   "answer_type": "set",
+   "expected": [
+    "B06",
+    "B09"
+   ],
+   "expected_names": [
+    "Belholm Bank",
+    "Oakstone Bank"
+   ],
+   "mentions": [
+    "Zelstone Telecom"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Belholm Bank",
+     "Oakstone Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Zelstone Telecom"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Zelstone Telecom\", \"id\": \"C039\", \"type\": \"company\"}, {\"name\": \"Corton Telecom\", \"id\": \"C059\", \"type\": \"company\"}, {\"name\": \"Sarmore Telecom\", \"id\": \"C038\", \"type\": \"company\"}, {\"name\": \"Elmfield Telecom\", \"id\": \"C020\", \"type\": \"company\"}, {\"name\": \"Quillholm Telecom\", \"id\": \"C..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029246599995531142,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030496199993649498,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which banks lend directly to Zelstone Telecom?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Zelstone Telecom\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Zelstone Telecom\", \"id\": \"C039\", \"type\": \"company\"}, {\"name\": \"Corton Telecom\", \"id\": \"C059\", \"type\": \"company\"}, {\"name\": \"Sarmore Telecom\", \"id\": \"C038\", \"type\": \"company\"}, {\"name\": \"Elmfield Telecom\", \"id\": \"C020\", \"type\": \"company\"}, {\"name\": \"Quillholm Telecom\", \"id\": \"C045\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Belholm Bank\", \"Oakstone Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B06",
+     "B09"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-008",
+   "template": "lenders",
+   "difficulty": "easy",
+   "question": "Which banks lend directly to Talmore Holdings?",
+   "answer_type": "set",
+   "expected": [
+    "B03",
+    "B04"
+   ],
+   "expected_names": [
+    "Corcroft Bank",
+    "Sarstone Bank"
+   ],
+   "mentions": [
+    "Talmore Holdings"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Corcroft Bank",
+     "Sarstone Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Talmore Holdings"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Talstone Holdings\", \"id\": \"C006\", \"type\": \"company\"}, {\"name\": \"Talholm Holdings\", \"id\": \"C014\", \"type\": \"company\"}, {\"name\": \"Grevale Holdings\", \"id\":..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02534160000504926,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030400499992538244,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which banks lend directly to Talmore Holdings?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Talmore Holdings\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Talstone Holdings\", \"id\": \"C006\", \"type\": \"company\"}, {\"name\": \"Talholm Holdings\", \"id\": \"C014\", \"type\": \"company\"}, {\"name\": \"Grevale Holdings\", \"id\": \"C005\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Corcroft Bank\", \"Sarstone Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B03",
+     "B04"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-009",
+   "template": "country",
+   "difficulty": "easy",
+   "question": "In which country is Junbury Software incorporated?",
+   "answer_type": "set",
+   "expected": [
+    "K05"
+   ],
+   "expected_names": [
+    "Ireland"
+   ],
+   "mentions": [
+    "Junbury Software"
+   ],
+   "key_tools": [
+    "get_neighbors",
+    "get_entity"
+   ],
+   "agent": {
+    "final_answer": [
+     "Ireland"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Junbury Software"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Junbury Software\", \"id\": \"C066\", \"type\": \"company\"}, {\"name\": \"Yorbury Software\", \"id\": \"C057\", \"type\": \"company\"}, {\"name\": \"Pengate Software\", \"id\": \"C050\", \"type\": \"company\"}, {\"name\": \"Marmore Software\", \"id\": \"C036\", \"type\": \"company\"}, {\"name\": \"Corwick Software\", \"id\": ..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.03014899999834597,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.031226500010234304,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: In which country is Junbury Software incorporated?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Junbury Software\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Junbury Software\", \"id\": \"C066\", \"type\": \"company\"}, {\"name\": \"Yorbury Software\", \"id\": \"C057\", \"type\": \"company\"}, {\"name\": \"Pengate Software\", \"id\": \"C050\", \"type\": \"company\"}, {\"name\": \"Marmore Software\", \"id\": \"C036\", \"type\": \"company\"}, {\"name\": \"Corwick Software\", \"id\": \"C040\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Ireland\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "K05"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-010",
+   "template": "country",
+   "difficulty": "easy",
+   "question": "In which country is Brammere Retail incorporated?",
+   "answer_type": "set",
+   "expected": [
+    "K05"
+   ],
+   "expected_names": [
+    "Ireland"
+   ],
+   "mentions": [
+    "Brammere Retail"
+   ],
+   "key_tools": [
+    "get_neighbors",
+    "get_entity"
+   ],
+   "agent": {
+    "final_answer": [
+     "Ireland"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Brammere Retail"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Brammere Retail\", \"id\": \"C061\", \"type\": \"company\"}, {\"name\": \"Belfield Retail\", \"id\": \"C018\", \"type\": \"company\"}, {\"name\": \"Wynbury Retail\", \"id\": \"C078\", \"type\": \"company\"}, {\"name\": \"Talcroft Retail\", \"id\": \"C026\", \"type\": \"company\"}, {\"name\": \"Pencroft Retail\", \"id\": \"C052\"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.03039879999414552,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.031376900005852804,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: In which country is Brammere Retail incorporated?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Brammere Retail\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Brammere Retail\", \"id\": \"C061\", \"type\": \"company\"}, {\"name\": \"Belfield Retail\", \"id\": \"C018\", \"type\": \"company\"}, {\"name\": \"Wynbury Retail\", \"id\": \"C078\", \"type\": \"company\"}, {\"name\": \"Talcroft Retail\", \"id\": \"C026\", \"type\": \"company\"}, {\"name\": \"Pencroft Retail\", \"id\": \"C052\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Ireland\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "K05"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-011",
+   "template": "country",
+   "difficulty": "easy",
+   "question": "In which country is Corwood Pharma incorporated?",
+   "answer_type": "set",
+   "expected": [
+    "K01"
+   ],
+   "expected_names": [
+    "United Kingdom"
+   ],
+   "mentions": [
+    "Corwood Pharma"
+   ],
+   "key_tools": [
+    "get_neighbors",
+    "get_entity"
+   ],
+   "agent": {
+    "final_answer": [
+     "United Kingdom"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Corwood Pharma"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Corwood Pharma\", \"id\": \"C079\", \"type\": \"company\"}, {\"name\": \"Talford Pharma\", \"id\": \"C019\", \"type\": \"company\"}, {\"name\": \"Calmore Pharma\", \"id\": \"C056\", \"type\": \"company\"}, {\"name\": \"Rosgate Pharma\", \"id\": \"C062\", \"type\": \"company\"}, {\"name\": \"Ivostone Pharma\", \"id\": \"C058\", \"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029632399993715808,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.031426900008227676,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: In which country is Corwood Pharma incorporated?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Corwood Pharma\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Corwood Pharma\", \"id\": \"C079\", \"type\": \"company\"}, {\"name\": \"Talford Pharma\", \"id\": \"C019\", \"type\": \"company\"}, {\"name\": \"Calmore Pharma\", \"id\": \"C056\", \"type\": \"company\"}, {\"name\": \"Rosgate Pharma\", \"id\": \"C062\", \"type\": \"company\"}, {\"name\": \"Ivostone Pharma\", \"id\": \"C058\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"United Kingdom\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "K01"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-012",
+   "template": "fund_holdings",
+   "difficulty": "easy",
+   "question": "Which companies does Belwood Capital directly hold shares in?",
+   "answer_type": "set",
+   "expected": [
+    "C013",
+    "C033"
+   ],
+   "expected_names": [
+    "Talmore Holdings",
+    "Calholm Foods"
+   ],
+   "mentions": [
+    "Belwood Capital"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Talmore Holdings",
+     "Calholm Foods"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Belwood Capital"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Belwood Capital\", \"id\": \"F03\", \"type\": \"fund\"}, {\"name\": \"Belstone Capital\", \"id\": \"F08\", \"type\": \"fund\"}, {\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Greford Capital\", \"id\": \"F04\", \"type\": \"fund\"}, {\"name\": \"Rosstone Capital\", \"id\": \"F07\", \"type\": \"fun..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.026881400001002476,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030694400003994815,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which companies does Belwood Capital directly hold shares in?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Belwood Capital\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Belwood Capital\", \"id\": \"F03\", \"type\": \"fund\"}, {\"name\": \"Belstone Capital\", \"id\": \"F08\", \"type\": \"fund\"}, {\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Greford Capital\", \"id\": \"F04\", \"type\": \"fund\"}, {\"name\": \"Rosstone Capital\", \"id\": \"F07\", \"type\": \"fund\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Talmore Holdings\", \"Calholm Foods\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C013",
+     "C033"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-013",
+   "template": "fund_holdings",
+   "difficulty": "easy",
+   "question": "Which companies does Lunford Capital directly hold shares in?",
+   "answer_type": "set",
+   "expected": [
+    "B02",
+    "C017",
+    "C029",
+    "C037"
+   ],
+   "expected_names": [
+    "Wynvale Bank",
+    "Holfield Logistics",
+    "Yorstone Foods",
+    "Dalstone Energy"
+   ],
+   "mentions": [
+    "Lunford Capital"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Wynvale Bank",
+     "Holfield Logistics",
+     "Yorstone Foods",
+     "Dalstone Energy"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Lunford Capital"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Greford Capital\", \"id\": \"F04\", \"type\": \"fund\"}, {\"name\": \"Belwood Capital\", \"id\": \"F03\", \"type\": \"fund\"}, {\"name\": \"Norcroft Capital\", \"id\": \"F02\", \"type\": \"fund\"}, {\"name\": \"Corbridge Capital\", \"id\": \"F10\", \"type\": \"fu..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.028859700003522448,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030675000001792796,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which companies does Lunford Capital directly hold shares in?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Lunford Capital\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Greford Capital\", \"id\": \"F04\", \"type\": \"fund\"}, {\"name\": \"Belwood Capital\", \"id\": \"F03\", \"type\": \"fund\"}, {\"name\": \"Norcroft Capital\", \"id\": \"F02\", \"type\": \"fund\"}, {\"name\": \"Corbridge Capital\", \"id\": \"F10\", \"type\": \"fund\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Wynvale Bank\", \"Holfield Logistics\", \"Yorstone Foods\", \"Dalstone Energy\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B02",
+     "C017",
+     "C029",
+     "C037"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-014",
+   "template": "fund_holdings",
+   "difficulty": "easy",
+   "question": "Which companies does Greford Capital directly hold shares in?",
+   "answer_type": "set",
+   "expected": [
+    "B09",
+    "C028"
+   ],
+   "expected_names": [
+    "Oakstone Bank",
+    "Talmere Shipping"
+   ],
+   "mentions": [
+    "Greford Capital"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Oakstone Bank",
+     "Talmere Shipping"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Greford Capital"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Greford Capital\", \"id\": \"F04\", \"type\": \"fund\"}, {\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Belwood Capital\", \"id\": \"F03\", \"type\": \"fund\"}, {\"name\": \"Corbridge Capital\", \"id\": \"F10\", \"type\": \"fund\"}, {\"name\": \"Talgate Capital\", \"id\": \"F06\", \"type\": \"fun..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.026290800000424497,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030812800003332086,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which companies does Greford Capital directly hold shares in?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Greford Capital\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Greford Capital\", \"id\": \"F04\", \"type\": \"fund\"}, {\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Belwood Capital\", \"id\": \"F03\", \"type\": \"fund\"}, {\"name\": \"Corbridge Capital\", \"id\": \"F10\", \"type\": \"fund\"}, {\"name\": \"Talgate Capital\", \"id\": \"F06\", \"type\": \"fund\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Oakstone Bank\", \"Talmere Shipping\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B09",
+     "C028"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-015",
+   "template": "subsidiaries",
+   "difficulty": "medium",
+   "question": "List every subsidiary of Corford Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "C037",
+    "C051",
+    "C076"
+   ],
+   "expected_names": [
+    "Dalstone Energy",
+    "Dunton Logistics",
+    "Oakbridge Shipping"
+   ],
+   "mentions": [
+    "Corford Holdings"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Dalstone Energy",
+     "Dunton Logistics",
+     "Oakbridge Shipping"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Corford Holdings"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Holwood Holdings\", \"id\": \"C008\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": ..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029094699988490902,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030997299996670336,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: List every subsidiary of Corford Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Corford Holdings\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Holwood Holdings\", \"id\": \"C008\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Dalstone Energy\", \"Dunton Logistics\", \"Oakbridge Shipping\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C037",
+     "C051",
+     "C076"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-016",
+   "template": "subsidiaries",
+   "difficulty": "medium",
+   "question": "List every subsidiary of Sarbury Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "C017",
+    "C021",
+    "C041",
+    "C047",
+    "C074"
+   ],
+   "expected_names": [
+    "Holfield Logistics",
+    "Jungate Pharma",
+    "Talvale Foods",
+    "Sarwick Logistics",
+    "Hartgate Foods"
+   ],
+   "mentions": [
+    "Sarbury Holdings"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Holfield Logistics",
+     "Jungate Pharma",
+     "Talvale Foods",
+     "Sarwick Logistics",
+     "Hartgate Foods"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Sarbury Holdings"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Hartstone Holdings\", \"id\"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.028875499992864206,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030059800003073178,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: List every subsidiary of Sarbury Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Sarbury Holdings\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Hartstone Holdings\", \"id\": \"C011\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Holfield Logistics\", \"Jungate Pharma\", \"Talvale Foods\", \"Sarwick Logistics\", \"Hartgate Foods\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C017",
+     "C021",
+     "C041",
+     "C047",
+     "C074"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-017",
+   "template": "subsidiaries",
+   "difficulty": "medium",
+   "question": "List every subsidiary of Holwood Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "C020",
+    "C048",
+    "C056",
+    "C066"
+   ],
+   "expected_names": [
+    "Elmfield Telecom",
+    "Oakfield Construction",
+    "Calmore Pharma",
+    "Junbury Software"
+   ],
+   "mentions": [
+    "Holwood Holdings"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Elmfield Telecom",
+     "Oakfield Construction",
+     "Calmore Pharma",
+     "Junbury Software"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Holwood Holdings"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Holwood Holdings\", \"id\": \"C008\", \"type\": \"company\"}, {\"name\": \"Talholm Holdings\", \"id\": \"C014\", \"type\": \"company\"}, {\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": ..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.03008259998750873,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.031079799999133684,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: List every subsidiary of Holwood Holdings. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Holwood Holdings\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Holwood Holdings\", \"id\": \"C008\", \"type\": \"company\"}, {\"name\": \"Talholm Holdings\", \"id\": \"C014\", \"type\": \"company\"}, {\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Elmfield Telecom\", \"Oakfield Construction\", \"Calmore Pharma\", \"Junbury Software\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C020",
+     "C048",
+     "C056",
+     "C066"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-018",
+   "template": "subsidiaries",
+   "difficulty": "medium",
+   "question": "List every subsidiary of Vermere Shipping. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "C050",
+    "C073"
+   ],
+   "expected_names": [
+    "Pengate Software",
+    "Zelhaven Shipping"
+   ],
+   "mentions": [
+    "Vermere Shipping"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Pengate Software",
+     "Zelhaven Shipping"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Vermere Shipping"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\": \"C034\", \"type\": \"company\"}, {\"name\": \"Talmere Shipping\", \"id\": \"C028\", \"type\": \"company\"}, {\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Roscroft Shipping\", \"id\"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029671600001165643,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030836300007649697,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: List every subsidiary of Vermere Shipping. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Vermere Shipping\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\": \"C034\", \"type\": \"company\"}, {\"name\": \"Talmere Shipping\", \"id\": \"C028\", \"type\": \"company\"}, {\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Roscroft Shipping\", \"id\": \"C070\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Pengate Software\", \"Zelhaven Shipping\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C050",
+     "C073"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-019",
+   "template": "subsidiaries",
+   "difficulty": "medium",
+   "question": "List every subsidiary of Dalmere Group. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "C030",
+    "C045"
+   ],
+   "expected_names": [
+    "Galwick Construction",
+    "Quillholm Telecom"
+   ],
+   "mentions": [
+    "Dalmere Group"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Galwick Construction",
+     "Quillholm Telecom"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Dalmere Group"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Dalmere Group\", \"id\": \"C001\", \"type\": \"company\"}, {\"name\": \"Cormere Group\", \"id\": \"C012\", \"type\": \"company\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029593999992357567,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030866000000969507,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: List every subsidiary of Dalmere Group. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Dalmere Group\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Dalmere Group\", \"id\": \"C001\", \"type\": \"company\"}, {\"name\": \"Cormere Group\", \"id\": \"C012\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Galwick Construction\", \"Quillholm Telecom\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C030",
+     "C045"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-020",
+   "template": "effective_ownership",
+   "difficulty": "medium",
+   "question": "What percentage of Zelhaven Shipping does Umar Zoller effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+   "answer_type": "number",
+   "expected": [
+    30.13
+   ],
+   "expected_names": [
+    30.13
+   ],
+   "mentions": [
+    "Umar Zoller",
+    "Zelhaven Shipping"
+   ],
+   "key_tools": [
+    "effective_ownership"
+   ],
+   "agent": {
+    "final_answer": [
+     30.13
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Umar Zoller"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Umar Zoller\", \"id\": \"P01\", \"type\": \"person\"}, {\"name\": \"Vera Zoller\", \"id\": \"P18\", \"type\": \"person\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.03000410000095144,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030740699992747977,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: What percentage of Zelhaven Shipping does Umar Zoller effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.\n\nFinal answer format: {\"answer\": [12.5], \"explanation\": \"...\"}, a percentage as a number, no % sign."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Umar Zoller\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Umar Zoller\", \"id\": \"P01\", \"type\": \"person\"}, {\"name\": \"Vera Zoller\", \"id\": \"P18\", \"type\": \"person\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [30.13], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     30.13
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-021",
+   "template": "effective_ownership",
+   "difficulty": "medium",
+   "question": "What percentage of Quillmore Pharma does Celine Petrakis effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+   "answer_type": "number",
+   "expected": [
+    23.45
+   ],
+   "expected_names": [
+    23.45
+   ],
+   "mentions": [
+    "Celine Petrakis",
+    "Quillmore Pharma"
+   ],
+   "key_tools": [
+    "effective_ownership"
+   ],
+   "agent": {
+    "final_answer": [
+     23.45
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Celine Petrakis"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Celine Petrakis\", \"id\": \"P02\", \"type\": \"person\"}, {\"name\": \"Elif Petrakis\", \"id\": \"P03\", \"type\": \"person\"}, {\"name\": \"Quinn Petrakis\", \"id\": \"P16\", \"type\": \"person\"}, {\"name\": \"Bastian Petrakis\", \"id\": \"P09\", \"type\": \"person\"}, {\"name\": \"Belfield Retail\", \"id\": \"C018\", \"type\":..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02986409999721218,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.031287999998312443,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: What percentage of Quillmore Pharma does Celine Petrakis effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.\n\nFinal answer format: {\"answer\": [12.5], \"explanation\": \"...\"}, a percentage as a number, no % sign."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Celine Petrakis\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Celine Petrakis\", \"id\": \"P02\", \"type\": \"person\"}, {\"name\": \"Elif Petrakis\", \"id\": \"P03\", \"type\": \"person\"}, {\"name\": \"Quinn Petrakis\", \"id\": \"P16\", \"type\": \"person\"}, {\"name\": \"Bastian Petrakis\", \"id\": \"P09\", \"type\": \"person\"}, {\"name\": \"Belfield Retail\", \"id\": \"C018\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [23.45], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     23.45
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-022",
+   "template": "effective_ownership",
+   "difficulty": "medium",
+   "question": "What percentage of Dalcroft Foods does Oakbury Capital effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+   "answer_type": "number",
+   "expected": [
+    44.2
+   ],
+   "expected_names": [
+    44.2
+   ],
+   "mentions": [
+    "Oakbury Capital",
+    "Dalcroft Foods"
+   ],
+   "key_tools": [
+    "effective_ownership"
+   ],
+   "agent": {
+    "final_answer": [
+     44.2
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Oakbury Capital"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Oakbury Capital\", \"id\": \"F09\", \"type\": \"fund\"}, {\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Norcroft Capital\", \"id\": \"F02\", \"type\": \"fund\"}, {\"name\": \"Corbridge Capital\", \"id\": \"F10\", \"type\": \"fund\"}, {\"name\": \"Talgate Capital\", \"id\": \"F06\", \"type\": \"fu..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02932989998953417,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03087690001120791,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: What percentage of Dalcroft Foods does Oakbury Capital effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.\n\nFinal answer format: {\"answer\": [12.5], \"explanation\": \"...\"}, a percentage as a number, no % sign."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Oakbury Capital\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Oakbury Capital\", \"id\": \"F09\", \"type\": \"fund\"}, {\"name\": \"Lunford Capital\", \"id\": \"F01\", \"type\": \"fund\"}, {\"name\": \"Norcroft Capital\", \"id\": \"F02\", \"type\": \"fund\"}, {\"name\": \"Corbridge Capital\", \"id\": \"F10\", \"type\": \"fund\"}, {\"name\": \"Talgate Capital\", \"id\": \"F06\", \"type\": \"fund\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [44.2], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     44.2
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-023",
+   "template": "effective_ownership",
+   "difficulty": "medium",
+   "question": "What percentage of Brammere Retail does Sarbury Holdings effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+   "answer_type": "number",
+   "expected": [
+    5.28
+   ],
+   "expected_names": [
+    5.28
+   ],
+   "mentions": [
+    "Sarbury Holdings",
+    "Brammere Retail"
+   ],
+   "key_tools": [
+    "effective_ownership"
+   ],
+   "agent": {
+    "final_answer": [
+     5.28
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Sarbury Holdings"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Hartstone Holdings\", \"id\"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02926159999333322,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03067639999790117,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: What percentage of Brammere Retail does Sarbury Holdings effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.\n\nFinal answer format: {\"answer\": [12.5], \"explanation\": \"...\"}, a percentage as a number, no % sign."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Sarbury Holdings\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Hartstone Holdings\", \"id\": \"C011\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [5.28], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     5.28
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-024",
+   "template": "effective_ownership",
+   "difficulty": "medium",
+   "question": "What percentage of Kesmore Energy does Elmvale Holdings effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+   "answer_type": "number",
+   "expected": [
+    26.27
+   ],
+   "expected_names": [
+    26.27
+   ],
+   "mentions": [
+    "Elmvale Holdings",
+    "Kesmore Energy"
+   ],
+   "key_tools": [
+    "effective_ownership"
+   ],
+   "agent": {
+    "final_answer": [
+     26.27
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Elmvale Holdings"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Elmvale Holdings\", \"id\": \"C007\", \"type\": \"company\"}, {\"name\": \"Grevale Holdings\", \"id\": \"C005\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Talstone Holdings\", \"id\":..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.027825700002722442,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.029806999998982064,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: What percentage of Kesmore Energy does Elmvale Holdings effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.\n\nFinal answer format: {\"answer\": [12.5], \"explanation\": \"...\"}, a percentage as a number, no % sign."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Elmvale Holdings\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Elmvale Holdings\", \"id\": \"C007\", \"type\": \"company\"}, {\"name\": \"Grevale Holdings\", \"id\": \"C005\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Talstone Holdings\", \"id\": \"C006\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [26.27], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     26.27
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-025",
+   "template": "borrowers_in_country",
+   "difficulty": "medium",
+   "question": "Which companies that Fenwick Bank lends to are incorporated in the United States?",
+   "answer_type": "set",
+   "expected": [
+    "C018",
+    "C072"
+   ],
+   "expected_names": [
+    "Belfield Retail",
+    "Fenwood Mining"
+   ],
+   "mentions": [
+    "Fenwick Bank",
+    "United States"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Belfield Retail",
+     "Fenwood Mining"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Fenwick Bank"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Fenwick Bank\", \"id\": \"B01\", \"type\": \"bank\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030408799997530878,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.031151999995927326,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which companies that Fenwick Bank lends to are incorporated in the United States?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Fenwick Bank\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Fenwick Bank\", \"id\": \"B01\", \"type\": \"bank\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Belfield Retail\", \"Fenwood Mining\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C018",
+     "C072"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-026",
+   "template": "borrowers_in_country",
+   "difficulty": "medium",
+   "question": "Which companies that Fenwick Bank lends to are incorporated in Ireland?",
+   "answer_type": "set",
+   "expected": [
+    "C030",
+    "C061"
+   ],
+   "expected_names": [
+    "Galwick Construction",
+    "Brammere Retail"
+   ],
+   "mentions": [
+    "Fenwick Bank",
+    "Ireland"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Galwick Construction",
+     "Brammere Retail"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Fenwick Bank"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Fenwick Bank\", \"id\": \"B01\", \"type\": \"bank\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030123600008664653,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03079020000586752,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which companies that Fenwick Bank lends to are incorporated in Ireland?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Fenwick Bank\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Fenwick Bank\", \"id\": \"B01\", \"type\": \"bank\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Galwick Construction\", \"Brammere Retail\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C030",
+     "C061"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-027",
+   "template": "borrowers_in_country",
+   "difficulty": "medium",
+   "question": "Which companies that Corcroft Bank lends to are incorporated in Singapore?",
+   "answer_type": "set",
+   "expected": [
+    "C063"
+   ],
+   "expected_names": [
+    "Quillgate Shipping"
+   ],
+   "mentions": [
+    "Corcroft Bank",
+    "Singapore"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Quillgate Shipping"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Corcroft Bank"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Corcroft Bank\", \"id\": \"B03\", \"type\": \"bank\"}, {\"name\": \"Marcroft Bank\", \"id\": \"B05\", \"type\": \"bank\"}, {\"name\": \"Corholm Bank\", \"id\": \"B08\", \"type\": \"bank\"}, {\"name\": \"Norcroft Capital\", \"id\": \"F02\", \"type\": \"fund\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.028364500001771376,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.029691699994145893,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which companies that Corcroft Bank lends to are incorporated in Singapore?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Corcroft Bank\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Corcroft Bank\", \"id\": \"B03\", \"type\": \"bank\"}, {\"name\": \"Marcroft Bank\", \"id\": \"B05\", \"type\": \"bank\"}, {\"name\": \"Corholm Bank\", \"id\": \"B08\", \"type\": \"bank\"}, {\"name\": \"Norcroft Capital\", \"id\": \"F02\", \"type\": \"fund\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Quillgate Shipping\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C063"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-028",
+   "template": "borrowers_in_country",
+   "difficulty": "medium",
+   "question": "Which companies that Sarstone Bank lends to are incorporated in Germany?",
+   "answer_type": "set",
+   "expected": [
+    "C044",
+    "C071"
+   ],
+   "expected_names": [
+    "Holford Shipping",
+    "Dunvale Construction"
+   ],
+   "mentions": [
+    "Sarstone Bank",
+    "Germany"
+   ],
+   "key_tools": [
+    "get_neighbors"
+   ],
+   "agent": {
+    "final_answer": [
+     "Holford Shipping",
+     "Dunvale Construction"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Sarstone Bank"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Sarstone Bank\", \"id\": \"B04\", \"type\": \"bank\"}, {\"name\": \"Oakstone Bank\", \"id\": \"B09\", \"type\": \"bank\"}, {\"name\": \"Holstone Bank\", \"id\": \"B07\", \"type\": \"bank\"}, {\"name\": \"Marcroft Bank\", \"id\": \"B05\", \"type\": \"bank\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030368699997779913,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03145939999376424,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which companies that Sarstone Bank lends to are incorporated in Germany?\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Sarstone Bank\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Sarstone Bank\", \"id\": \"B04\", \"type\": \"bank\"}, {\"name\": \"Oakstone Bank\", \"id\": \"B09\", \"type\": \"bank\"}, {\"name\": \"Holstone Bank\", \"id\": \"B07\", \"type\": \"bank\"}, {\"name\": \"Marcroft Bank\", \"id\": \"B05\", \"type\": \"bank\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Holford Shipping\", \"Dunvale Construction\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C044",
+     "C071"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-029",
+   "template": "exposure",
+   "difficulty": "hard",
+   "question": "If Vermere Shipping defaults, which banks are exposed because they lend to Vermere Shipping or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "B02",
+    "B03",
+    "B05",
+    "B10"
+   ],
+   "expected_names": [
+    "Wynvale Bank",
+    "Corcroft Bank",
+    "Marcroft Bank",
+    "Ivovale Bank"
+   ],
+   "mentions": [
+    "Vermere Shipping"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Wynvale Bank",
+     "Corcroft Bank",
+     "Marcroft Bank",
+     "Ivovale Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Vermere Shipping"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\": \"C034\", \"type\": \"company\"}, {\"name\": \"Talmere Shipping\", \"id\": \"C028\", \"type\": \"company\"}, {\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Roscroft Shipping\", \"id\"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02897480000683572,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030127700010780245,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: If Vermere Shipping defaults, which banks are exposed because they lend to Vermere Shipping or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Vermere Shipping\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Vermere Shipping\", \"id\": \"C043\", \"type\": \"company\"}, {\"name\": \"Verbury Shipping\", \"id\": \"C034\", \"type\": \"company\"}, {\"name\": \"Talmere Shipping\", \"id\": \"C028\", \"type\": \"company\"}, {\"name\": \"Zelhaven Shipping\", \"id\": \"C073\", \"type\": \"company\"}, {\"name\": \"Roscroft Shipping\", \"id\": \"C070\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Wynvale Bank\", \"Corcroft Bank\", \"Marcroft Bank\", \"Ivovale Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B02",
+     "B03",
+     "B05",
+     "B10"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-030",
+   "template": "exposure",
+   "difficulty": "hard",
+   "question": "If Dalmere Group defaults, which banks are exposed because they lend to Dalmere Group or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "B01",
+    "B02"
+   ],
+   "expected_names": [
+    "Fenwick Bank",
+    "Wynvale Bank"
+   ],
+   "mentions": [
+    "Dalmere Group"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Fenwick Bank",
+     "Wynvale Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Dalmere Group"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Dalmere Group\", \"id\": \"C001\", \"type\": \"company\"}, {\"name\": \"Cormere Group\", \"id\": \"C012\", \"type\": \"company\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02890629999455996,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030201400004443713,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: If Dalmere Group defaults, which banks are exposed because they lend to Dalmere Group or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Dalmere Group\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Dalmere Group\", \"id\": \"C001\", \"type\": \"company\"}, {\"name\": \"Cormere Group\", \"id\": \"C012\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Fenwick Bank\", \"Wynvale Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B01",
+     "B02"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-031",
+   "template": "exposure",
+   "difficulty": "hard",
+   "question": "If Dalcroft Foods defaults, which banks are exposed because they lend to Dalcroft Foods or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "B04"
+   ],
+   "expected_names": [
+    "Sarstone Bank"
+   ],
+   "mentions": [
+    "Dalcroft Foods"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Sarstone Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Dalcroft Foods"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Dalcroft Foods\", \"id\": \"C031\", \"type\": \"company\"}, {\"name\": \"Calholm Foods\", \"id\": \"C033\", \"type\": \"company\"}, {\"name\": \"Hartgate Foods\", \"id\": \"C074\", \"type\": \"company\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.028922800003783777,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.02994419999595266,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: If Dalcroft Foods defaults, which banks are exposed because they lend to Dalcroft Foods or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Dalcroft Foods\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Dalcroft Foods\", \"id\": \"C031\", \"type\": \"company\"}, {\"name\": \"Calholm Foods\", \"id\": \"C033\", \"type\": \"company\"}, {\"name\": \"Hartgate Foods\", \"id\": \"C074\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Sarstone Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B04"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-032",
+   "template": "exposure",
+   "difficulty": "hard",
+   "question": "If Holfield Logistics defaults, which banks are exposed because they lend to Holfield Logistics or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "B01",
+    "B02",
+    "B04",
+    "B06"
+   ],
+   "expected_names": [
+    "Fenwick Bank",
+    "Wynvale Bank",
+    "Sarstone Bank",
+    "Belholm Bank"
+   ],
+   "mentions": [
+    "Holfield Logistics"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Fenwick Bank",
+     "Wynvale Bank",
+     "Sarstone Bank",
+     "Belholm Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Holfield Logistics"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Holfield Logistics\", \"id\": \"C017\", \"type\": \"company\"}, {\"name\": \"Elmford Logistics\", \"id\": \"C025\", \"type\": \"company\"}, {\"name\": \"Belbridge Logistics\", \"id\": \"C077\", \"type\": \"company\"}, {\"name\": \"Dunford Logistics\", \"id\": \"C069\", \"type\": \"company\"}, {\"name\": \"Dunton Logistics\",..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02993580000475049,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03136300000187475,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: If Holfield Logistics defaults, which banks are exposed because they lend to Holfield Logistics or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Holfield Logistics\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Holfield Logistics\", \"id\": \"C017\", \"type\": \"company\"}, {\"name\": \"Elmford Logistics\", \"id\": \"C025\", \"type\": \"company\"}, {\"name\": \"Belbridge Logistics\", \"id\": \"C077\", \"type\": \"company\"}, {\"name\": \"Dunford Logistics\", \"id\": \"C069\", \"type\": \"company\"}, {\"name\": \"Dunton Logistics\", \"id\": \"C051\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Fenwick Bank\", \"Wynvale Bank\", \"Sarstone Bank\", \"Belholm Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B01",
+     "B02",
+     "B04",
+     "B06"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-033",
+   "template": "exposure",
+   "difficulty": "hard",
+   "question": "If Talvale Foods defaults, which banks are exposed because they lend to Talvale Foods or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+   "answer_type": "set",
+   "expected": [
+    "B10"
+   ],
+   "expected_names": [
+    "Ivovale Bank"
+   ],
+   "mentions": [
+    "Talvale Foods"
+   ],
+   "key_tools": [
+    "subsidiaries"
+   ],
+   "agent": {
+    "final_answer": [
+     "Ivovale Bank"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Talvale Foods"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Talvale Foods\", \"id\": \"C041\", \"type\": \"company\"}, {\"name\": \"Calholm Foods\", \"id\": \"C033\", \"type\": \"company\"}, {\"name\": \"Sarhaven Foods\", \"id\": \"C024\", \"type\": \"company\"}, {\"name\": \"Hartgate Foods\", \"id\": \"C074\", \"type\": \"company\"}, {\"name\": \"Elmvale Holdings\", \"id\": \"C007\", \"t..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030348100000992417,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.031476599993766285,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: If Talvale Foods defaults, which banks are exposed because they lend to Talvale Foods or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Talvale Foods\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Talvale Foods\", \"id\": \"C041\", \"type\": \"company\"}, {\"name\": \"Calholm Foods\", \"id\": \"C033\", \"type\": \"company\"}, {\"name\": \"Sarhaven Foods\", \"id\": \"C024\", \"type\": \"company\"}, {\"name\": \"Hartgate Foods\", \"id\": \"C074\", \"type\": \"company\"}, {\"name\": \"Elmvale Holdings\", \"id\": \"C007\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Ivovale Bank\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "B10"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-034",
+   "template": "sanctions",
+   "difficulty": "hard",
+   "question": "Is Dalmere Group sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+   "answer_type": "bool",
+   "expected": [
+    "yes"
+   ],
+   "expected_names": [
+    "yes"
+   ],
+   "mentions": [
+    "Dalmere Group"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "yes"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Dalmere Group"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Dalmere Group\", \"id\": \"C001\", \"type\": \"company\"}, {\"name\": \"Cormere Group\", \"id\": \"C012\", \"type\": \"company\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030247999980929308,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03165199999057222,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Is Dalmere Group sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.\n\nFinal answer format: {\"answer\": [\"yes\"], \"explanation\": \"...\"} or {\"answer\": [\"no\"], \"explanation\": \"...\"}."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Dalmere Group\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Dalmere Group\", \"id\": \"C001\", \"type\": \"company\"}, {\"name\": \"Cormere Group\", \"id\": \"C012\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"yes\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "yes"
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-035",
+   "template": "sanctions",
+   "difficulty": "hard",
+   "question": "Is Sarwick Logistics sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+   "answer_type": "bool",
+   "expected": [
+    "yes"
+   ],
+   "expected_names": [
+    "yes"
+   ],
+   "mentions": [
+    "Sarwick Logistics"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "yes"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Sarwick Logistics"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Sarwick Logistics\", \"id\": \"C047\", \"type\": \"company\"}, {\"name\": \"Ivocroft Logistics\", \"id\": \"C055\", \"type\": \"company\"}, {\"name\": \"Belbridge Logistics\", \"id\": \"C077\", \"type\": \"company\"}, {\"name\": \"Elmford Logistics\", \"id\": \"C025\", \"type\": \"company\"}, {\"name\": \"Dunford Logistics\"..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029838400005246513,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03095010000106413,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Is Sarwick Logistics sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.\n\nFinal answer format: {\"answer\": [\"yes\"], \"explanation\": \"...\"} or {\"answer\": [\"no\"], \"explanation\": \"...\"}."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Sarwick Logistics\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Sarwick Logistics\", \"id\": \"C047\", \"type\": \"company\"}, {\"name\": \"Ivocroft Logistics\", \"id\": \"C055\", \"type\": \"company\"}, {\"name\": \"Belbridge Logistics\", \"id\": \"C077\", \"type\": \"company\"}, {\"name\": \"Elmford Logistics\", \"id\": \"C025\", \"type\": \"company\"}, {\"name\": \"Dunford Logistics\", \"id\": \"C069\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"yes\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "yes"
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-036",
+   "template": "sanctions",
+   "difficulty": "hard",
+   "question": "Is Talford Pharma sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+   "answer_type": "bool",
+   "expected": [
+    "yes"
+   ],
+   "expected_names": [
+    "yes"
+   ],
+   "mentions": [
+    "Talford Pharma"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "yes"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Talford Pharma"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Talford Pharma\", \"id\": \"C019\", \"type\": \"company\"}, {\"name\": \"Talbury Pharma\", \"id\": \"C032\", \"type\": \"company\"}, {\"name\": \"Calmore Pharma\", \"id\": \"C056\", \"type\": \"company\"}, {\"name\": \"Corwood Pharma\", \"id\": \"C079\", \"type\": \"company\"}, {\"name\": \"Quillmore Pharma\", \"id\": \"C075\", ..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029466399981174618,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030406300007598475,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Is Talford Pharma sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.\n\nFinal answer format: {\"answer\": [\"yes\"], \"explanation\": \"...\"} or {\"answer\": [\"no\"], \"explanation\": \"...\"}."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Talford Pharma\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Talford Pharma\", \"id\": \"C019\", \"type\": \"company\"}, {\"name\": \"Talbury Pharma\", \"id\": \"C032\", \"type\": \"company\"}, {\"name\": \"Calmore Pharma\", \"id\": \"C056\", \"type\": \"company\"}, {\"name\": \"Corwood Pharma\", \"id\": \"C079\", \"type\": \"company\"}, {\"name\": \"Quillmore Pharma\", \"id\": \"C075\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"yes\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "yes"
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-037",
+   "template": "sanctions",
+   "difficulty": "hard",
+   "question": "Is Oakfield Construction sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+   "answer_type": "bool",
+   "expected": [
+    "yes"
+   ],
+   "expected_names": [
+    "yes"
+   ],
+   "mentions": [
+    "Oakfield Construction"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "yes"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Oakfield Construction"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Oakfield Construction\", \"id\": \"C048\", \"type\": \"company\"}, {\"name\": \"Galwick Construction\", \"id\": \"C030\", \"type\": \"company\"}, {\"name\": \"Elmgate Construction\", \"id\": \"C023\", \"type\": \"company\"}, {\"name\": \"Galhaven Construction\", \"id\": \"C035\", \"type\": \"company\"}, {\"name\": \"Dunvale..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029374399993685074,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03089870000258088,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Is Oakfield Construction sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.\n\nFinal answer format: {\"answer\": [\"yes\"], \"explanation\": \"...\"} or {\"answer\": [\"no\"], \"explanation\": \"...\"}."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Oakfield Construction\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Oakfield Construction\", \"id\": \"C048\", \"type\": \"company\"}, {\"name\": \"Galwick Construction\", \"id\": \"C030\", \"type\": \"company\"}, {\"name\": \"Elmgate Construction\", \"id\": \"C023\", \"type\": \"company\"}, {\"name\": \"Galhaven Construction\", \"id\": \"C035\", \"type\": \"company\"}, {\"name\": \"Dunvale Construction\", \"id\": \"C071\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"yes\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "yes"
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-038",
+   "template": "sanctions",
+   "difficulty": "hard",
+   "question": "Is Belfield Retail sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+   "answer_type": "bool",
+   "expected": [
+    "no"
+   ],
+   "expected_names": [
+    "no"
+   ],
+   "mentions": [
+    "Belfield Retail"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "no"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Belfield Retail"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Belfield Retail\", \"id\": \"C018\", \"type\": \"company\"}, {\"name\": \"Brammere Retail\", \"id\": \"C061\", \"type\": \"company\"}, {\"name\": \"Elmfield Telecom\", \"id\": \"C020\", \"type\": \"company\"}, {\"name\": \"Talcroft Retail\", \"id\": \"C026\", \"type\": \"company\"}, {\"name\": \"Pencroft Retail\", \"id\": \"C05..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029379800005699508,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030800700013060123,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Is Belfield Retail sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.\n\nFinal answer format: {\"answer\": [\"yes\"], \"explanation\": \"...\"} or {\"answer\": [\"no\"], \"explanation\": \"...\"}."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Belfield Retail\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Belfield Retail\", \"id\": \"C018\", \"type\": \"company\"}, {\"name\": \"Brammere Retail\", \"id\": \"C061\", \"type\": \"company\"}, {\"name\": \"Elmfield Telecom\", \"id\": \"C020\", \"type\": \"company\"}, {\"name\": \"Talcroft Retail\", \"id\": \"C026\", \"type\": \"company\"}, {\"name\": \"Pencroft Retail\", \"id\": \"C052\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"no\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "no"
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-039",
+   "template": "sanctions",
+   "difficulty": "hard",
+   "question": "Is Corford Holdings sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+   "answer_type": "bool",
+   "expected": [
+    "no"
+   ],
+   "expected_names": [
+    "no"
+   ],
+   "mentions": [
+    "Corford Holdings"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "no"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Corford Holdings"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Holwood Holdings\", \"id\": \"C008\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": ..."
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02975870000955183,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03132180000829976,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Is Corford Holdings sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.\n\nFinal answer format: {\"answer\": [\"yes\"], \"explanation\": \"...\"} or {\"answer\": [\"no\"], \"explanation\": \"...\"}."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Corford Holdings\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Corford Holdings\", \"id\": \"C004\", \"type\": \"company\"}, {\"name\": \"Holwood Holdings\", \"id\": \"C008\", \"type\": \"company\"}, {\"name\": \"Talmore Holdings\", \"id\": \"C013\", \"type\": \"company\"}, {\"name\": \"Sarbury Holdings\", \"id\": \"C002\", \"type\": \"company\"}, {\"name\": \"Belmore Holdings\", \"id\": \"C016\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"no\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "no"
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-040",
+   "template": "sanctions",
+   "difficulty": "hard",
+   "question": "Is Corton Telecom sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+   "answer_type": "bool",
+   "expected": [
+    "no"
+   ],
+   "expected_names": [
+    "no"
+   ],
+   "mentions": [
+    "Corton Telecom"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "no"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Corton Telecom"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Corton Telecom\", \"id\": \"C059\", \"type\": \"company\"}, {\"name\": \"Zelstone Telecom\", \"id\": \"C039\", \"type\": \"company\"}, {\"name\": \"Sarmore Telecom\", \"id\": \"C038\", \"type\": \"company\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.029033899991190992,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03009790000214707,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Is Corton Telecom sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.\n\nFinal answer format: {\"answer\": [\"yes\"], \"explanation\": \"...\"} or {\"answer\": [\"no\"], \"explanation\": \"...\"}."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Corton Telecom\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Corton Telecom\", \"id\": \"C059\", \"type\": \"company\"}, {\"name\": \"Zelstone Telecom\", \"id\": \"C039\", \"type\": \"company\"}, {\"name\": \"Sarmore Telecom\", \"id\": \"C038\", \"type\": \"company\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"no\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "no"
+    ],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-041",
+   "template": "sanctioned_borrowers",
+   "difficulty": "hard",
+   "question": "Which of the companies that Fenwick Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+   "answer_type": "set",
+   "expected": [
+    "C017",
+    "C030"
+   ],
+   "expected_names": [
+    "Holfield Logistics",
+    "Galwick Construction"
+   ],
+   "mentions": [
+    "Fenwick Bank"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "Holfield Logistics",
+     "Galwick Construction"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Fenwick Bank"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Fenwick Bank\", \"id\": \"B01\", \"type\": \"bank\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030338399999891408,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.030979199989815243,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which of the companies that Fenwick Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Fenwick Bank\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Fenwick Bank\", \"id\": \"B01\", \"type\": \"bank\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Holfield Logistics\", \"Galwick Construction\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C017",
+     "C030"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-042",
+   "template": "sanctioned_borrowers",
+   "difficulty": "hard",
+   "question": "Which of the companies that Wynvale Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+   "answer_type": "set",
+   "expected": [
+    "C001",
+    "C019",
+    "C021",
+    "C047",
+    "C060"
+   ],
+   "expected_names": [
+    "Dalmere Group",
+    "Talford Pharma",
+    "Jungate Pharma",
+    "Sarwick Logistics",
+    "Talwood Mining"
+   ],
+   "mentions": [
+    "Wynvale Bank"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [
+     "Dalmere Group",
+     "Talford Pharma",
+     "Jungate Pharma",
+     "Sarwick Logistics",
+     "Talwood Mining"
+    ],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Wynvale Bank"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Wynvale Bank\", \"id\": \"B02\", \"type\": \"bank\"}, {\"name\": \"Ivovale Bank\", \"id\": \"B10\", \"type\": \"bank\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.02910840000549797,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.029992600000696257,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which of the companies that Wynvale Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Wynvale Bank\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Wynvale Bank\", \"id\": \"B02\", \"type\": \"bank\"}, {\"name\": \"Ivovale Bank\", \"id\": \"B10\", \"type\": \"bank\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [\"Dalmere Group\", \"Talford Pharma\", \"Jungate Pharma\", \"Sarwick Logistics\", \"Talwood Mining\"], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [
+     "C001",
+     "C019",
+     "C021",
+     "C047",
+     "C060"
+    ],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  },
+  {
+   "id": "fin-043",
+   "template": "sanctioned_borrowers",
+   "difficulty": "hard",
+   "question": "Which of the companies that Marcroft Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+   "answer_type": "set",
+   "expected": [],
+   "expected_names": [],
+   "mentions": [
+    "Marcroft Bank"
+   ],
+   "key_tools": [
+    "sanctions_check"
+   ],
+   "agent": {
+    "final_answer": [],
+    "explanation": "mock",
+    "steps": 2,
+    "hit_step_limit": false,
+    "error": null,
+    "replies": 2,
+    "strict_json": 2,
+    "recovered_json": 2,
+    "unparseable": 0,
+    "protocol_errors": 0,
+    "repeated_calls": 0,
+    "tool_calls": [
+     {
+      "step": 1,
+      "tool": "find_entity",
+      "args": {
+       "name": "Marcroft Bank"
+      },
+      "error_kind": null,
+      "result_preview": "{\"matches\": [{\"name\": \"Marcroft Bank\", \"id\": \"B05\", \"type\": \"bank\"}, {\"name\": \"Corcroft Bank\", \"id\": \"B03\", \"type\": \"bank\"}, {\"name\": \"Sarstone Bank\", \"id\": \"B04\", \"type\": \"bank\"}]}"
+     }
+    ],
+    "tool_errors": {
+     "unknown_tool": 0,
+     "bad_args": 0,
+     "entity_not_found": 0,
+     "tool_error": 0
+    },
+    "llm_latency_s": 0.030327700020279735,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.03163999998650979,
+    "transcript": [
+     {
+      "role": "user",
+      "content": "Question: Which of the companies that Marcroft Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.\n\nFinal answer format: {\"answer\": [\"Exact Name 1\", \"Exact Name 2\"], \"explanation\": \"...\"}. Use exact names from tool results. Use [] if there are none."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"tool\": \"find_entity\", \"args\": {\"name\": \"Marcroft Bank\"}}"
+     },
+     {
+      "role": "user",
+      "content": "Tool result (find_entity):\n{\"matches\": [{\"name\": \"Marcroft Bank\", \"id\": \"B05\", \"type\": \"bank\"}, {\"name\": \"Corcroft Bank\", \"id\": \"B03\", \"type\": \"bank\"}, {\"name\": \"Sarstone Bank\", \"id\": \"B04\", \"type\": \"bank\"}]}\n\nReply with the next JSON object."
+     },
+     {
+      "role": "assistant",
+      "content": "{\"answer\": [], \"explanation\": \"mock\"}"
+     }
+    ]
+   },
+   "score": {
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucinated": [],
+    "predicted": [],
+    "missing": [],
+    "extra": [],
+    "no_answer": false
+   }
+  }
+ ]
+}

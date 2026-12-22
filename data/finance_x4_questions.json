@@ -1,0 +1,929 @@
+[
+ {
+  "id": "fin-001",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Quillanmore Shipping?",
+  "answer_type": "set",
+  "expected": [
+   "C024",
+   "C037",
+   "F09"
+  ],
+  "expected_names": [
+   "Keseswood Holdings",
+   "Greenwood Holdings",
+   "Oakarwick Capital"
+  ],
+  "mentions": [
+   "Quillanmore Shipping"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-002",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Wynorvale Pharma?",
+  "answer_type": "set",
+  "expected": [
+   "C029",
+   "C085"
+  ],
+  "expected_names": [
+   "Sarton Holdings",
+   "Zelesbury Construction"
+  ],
+  "mentions": [
+   "Wynorvale Pharma"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-003",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Greenton Pharma?",
+  "answer_type": "set",
+  "expected": [
+   "C088",
+   "C102"
+  ],
+  "expected_names": [
+   "Rosarhaven Mining",
+   "Calilfield Shipping"
+  ],
+  "mentions": [
+   "Greenton Pharma"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-004",
+  "template": "direct_owners",
+  "difficulty": "easy",
+  "question": "Who directly owns shares in Galstone Mining?",
+  "answer_type": "set",
+  "expected": [
+   "P73",
+   "P82"
+  ],
+  "expected_names": [
+   "Leon Ivers",
+   "Quinn Kovac"
+  ],
+  "mentions": [
+   "Galstone Mining"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-005",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Dalgate Logistics?",
+  "answer_type": "set",
+  "expected": [
+   "B13",
+   "B33"
+  ],
+  "expected_names": [
+   "Fenarholm Bank",
+   "Oakilton Bank"
+  ],
+  "mentions": [
+   "Dalgate Logistics"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-006",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Sarenhaven Energy?",
+  "answer_type": "set",
+  "expected": [
+   "B11",
+   "B31"
+  ],
+  "expected_names": [
+   "Oakengate Bank",
+   "Elmilvale Bank"
+  ],
+  "mentions": [
+   "Sarenhaven Energy"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-007",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Bramesbury Foods?",
+  "answer_type": "set",
+  "expected": [
+   "B19",
+   "B38"
+  ],
+  "expected_names": [
+   "Belarbridge Bank",
+   "Galarwood Bank"
+  ],
+  "mentions": [
+   "Bramesbury Foods"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-008",
+  "template": "lenders",
+  "difficulty": "easy",
+  "question": "Which banks lend directly to Penanmore Retail?",
+  "answer_type": "set",
+  "expected": [
+   "B10",
+   "B11"
+  ],
+  "expected_names": [
+   "Zelton Bank",
+   "Oakengate Bank"
+  ],
+  "mentions": [
+   "Penanmore Retail"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-009",
+  "template": "country",
+  "difficulty": "easy",
+  "question": "In which country is Greford Software incorporated?",
+  "answer_type": "set",
+  "expected": [
+   "K07"
+  ],
+  "expected_names": [
+   "United States"
+  ],
+  "mentions": [
+   "Greford Software"
+  ],
+  "key_tools": [
+   "get_neighbors",
+   "get_entity"
+  ]
+ },
+ {
+  "id": "fin-010",
+  "template": "country",
+  "difficulty": "easy",
+  "question": "In which country is Ashanmore Retail incorporated?",
+  "answer_type": "set",
+  "expected": [
+   "K06"
+  ],
+  "expected_names": [
+   "Singapore"
+  ],
+  "mentions": [
+   "Ashanmore Retail"
+  ],
+  "key_tools": [
+   "get_neighbors",
+   "get_entity"
+  ]
+ },
+ {
+  "id": "fin-011",
+  "template": "country",
+  "difficulty": "easy",
+  "question": "In which country is Hartenwick Retail incorporated?",
+  "answer_type": "set",
+  "expected": [
+   "K06"
+  ],
+  "expected_names": [
+   "Singapore"
+  ],
+  "mentions": [
+   "Hartenwick Retail"
+  ],
+  "key_tools": [
+   "get_neighbors",
+   "get_entity"
+  ]
+ },
+ {
+  "id": "fin-012",
+  "template": "fund_holdings",
+  "difficulty": "easy",
+  "question": "Which companies does Oakarwick Capital directly hold shares in?",
+  "answer_type": "set",
+  "expected": [
+   "B07",
+   "C010",
+   "C055",
+   "C161"
+  ],
+  "expected_names": [
+   "Kesvale Bank",
+   "Hartangate Holdings",
+   "Rosilbury Group",
+   "Quillanmore Shipping"
+  ],
+  "mentions": [
+   "Oakarwick Capital"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-013",
+  "template": "fund_holdings",
+  "difficulty": "easy",
+  "question": "Which companies does Elmanwood Capital directly hold shares in?",
+  "answer_type": "set",
+  "expected": [
+   "C017",
+   "C046"
+  ],
+  "expected_names": [
+   "Bramilcroft Holdings",
+   "Marorbridge Group"
+  ],
+  "mentions": [
+   "Elmanwood Capital"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-014",
+  "template": "fund_holdings",
+  "difficulty": "easy",
+  "question": "Which companies does Grewick Capital directly hold shares in?",
+  "answer_type": "set",
+  "expected": [
+   "B33",
+   "C032"
+  ],
+  "expected_names": [
+   "Oakilton Bank",
+   "Quillorhaven Holdings"
+  ],
+  "mentions": [
+   "Grewick Capital"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-015",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Verwick Group. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C078",
+   "C157",
+   "C216",
+   "C289"
+  ],
+  "expected_names": [
+   "Marengate Energy",
+   "Hartorstone Energy",
+   "Dalesmore Construction",
+   "Ashesmore Construction"
+  ],
+  "mentions": [
+   "Verwick Group"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-016",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Ashilvale Group. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C068",
+   "C180",
+   "C186",
+   "C228",
+   "C236",
+   "C250",
+   "C279"
+  ],
+  "expected_names": [
+   "Ularford Mining",
+   "Lunanwick Logistics",
+   "Rosesstone Pharma",
+   "Bramarbridge Pharma",
+   "Kesarton Logistics",
+   "Belorgate Foods",
+   "Grearbridge Construction"
+  ],
+  "mentions": [
+   "Ashilvale Group"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-017",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Penilfield Group. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C086",
+   "C145",
+   "C220"
+  ],
+  "expected_names": [
+   "Fenormore Logistics",
+   "Kesanbury Logistics",
+   "Yorilhaven Shipping"
+  ],
+  "mentions": [
+   "Penilfield Group"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-018",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Bramanwood Retail. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C222",
+   "C300"
+  ],
+  "expected_names": [
+   "Ashcroft Energy",
+   "Coresford Foods"
+  ],
+  "mentions": [
+   "Bramanwood Retail"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-019",
+  "template": "subsidiaries",
+  "difficulty": "medium",
+  "question": "List every subsidiary of Junenwick Retail. A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "C204",
+   "C267"
+  ],
+  "expected_names": [
+   "Dalangate Pharma",
+   "Daleswick Shipping"
+  ],
+  "mentions": [
+   "Junenwick Retail"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-020",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Oakancroft Construction does Pavel Thorne effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   21.6
+  ],
+  "expected_names": [
+   21.6
+  ],
+  "mentions": [
+   "Pavel Thorne",
+   "Oakancroft Construction"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-021",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Talesbury Mining does Zane Thorne effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   15.04
+  ],
+  "expected_names": [
+   15.04
+  ],
+  "mentions": [
+   "Zane Thorne",
+   "Talesbury Mining"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-022",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Mareswood Logistics does Zane Thorne effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   32.0
+  ],
+  "expected_names": [
+   32.0
+  ],
+  "mentions": [
+   "Zane Thorne",
+   "Mareswood Logistics"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-023",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Coresford Foods does Belescroft Holdings effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   23.0
+  ],
+  "expected_names": [
+   23.0
+  ],
+  "mentions": [
+   "Belescroft Holdings",
+   "Coresford Foods"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-024",
+  "template": "effective_ownership",
+  "difficulty": "medium",
+  "question": "What percentage of Lunorhaven Mining does Quinn Novak effectively own in total, counting direct stakes and indirect stakes through other companies? Multiply percentages along each ownership chain and add the chains together.",
+  "answer_type": "number",
+  "expected": [
+   14.0
+  ],
+  "expected_names": [
+   14.0
+  ],
+  "mentions": [
+   "Quinn Novak",
+   "Lunorhaven Mining"
+  ],
+  "key_tools": [
+   "effective_ownership"
+  ]
+ },
+ {
+  "id": "fin-025",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Oakarhaven Bank lends to are incorporated in Ireland?",
+  "answer_type": "set",
+  "expected": [
+   "C133"
+  ],
+  "expected_names": [
+   "Talilcroft Mining"
+  ],
+  "mentions": [
+   "Oakarhaven Bank",
+   "Ireland"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-026",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Ulilholm Bank lends to are incorporated in the United States?",
+  "answer_type": "set",
+  "expected": [
+   "C092",
+   "C189"
+  ],
+  "expected_names": [
+   "Holanholm Foods",
+   "Fenargate Mining"
+  ],
+  "mentions": [
+   "Ulilholm Bank",
+   "United States"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-027",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Quillenwick Bank lends to are incorporated in Switzerland?",
+  "answer_type": "set",
+  "expected": [
+   "C314"
+  ],
+  "expected_names": [
+   "Pencroft Mining"
+  ],
+  "mentions": [
+   "Quillenwick Bank",
+   "Switzerland"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-028",
+  "template": "borrowers_in_country",
+  "difficulty": "medium",
+  "question": "Which companies that Verarbury Bank lends to are incorporated in Germany?",
+  "answer_type": "set",
+  "expected": [
+   "C043"
+  ],
+  "expected_names": [
+   "Penenmore Group"
+  ],
+  "mentions": [
+   "Verarbury Bank",
+   "Germany"
+  ],
+  "key_tools": [
+   "get_neighbors"
+  ]
+ },
+ {
+  "id": "fin-029",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Quillfield Holdings defaults, which banks are exposed because they lend to Quillfield Holdings or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B19",
+   "B23"
+  ],
+  "expected_names": [
+   "Belarbridge Bank",
+   "Ulilholm Bank"
+  ],
+  "mentions": [
+   "Quillfield Holdings"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-030",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Kesorton Group defaults, which banks are exposed because they lend to Kesorton Group or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B01",
+   "B02",
+   "B05",
+   "B10",
+   "B11",
+   "B21",
+   "B25",
+   "B37"
+  ],
+  "expected_names": [
+   "Beleswick Bank",
+   "Zelorton Bank",
+   "Verorwick Bank",
+   "Zelton Bank",
+   "Oakengate Bank",
+   "Talorwood Bank",
+   "Verilbury Bank",
+   "Dalenmere Bank"
+  ],
+  "mentions": [
+   "Kesorton Group"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-031",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Ashorfield Telecom defaults, which banks are exposed because they lend to Ashorfield Telecom or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B15",
+   "B16",
+   "B30",
+   "B36"
+  ],
+  "expected_names": [
+   "Quillgate Bank",
+   "Verorgate Bank",
+   "Quillstone Bank",
+   "Ivoorbury Bank"
+  ],
+  "mentions": [
+   "Ashorfield Telecom"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-032",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Kesorhaven Group defaults, which banks are exposed because they lend to Kesorhaven Group or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B01",
+   "B02",
+   "B06",
+   "B15",
+   "B21",
+   "B36"
+  ],
+  "expected_names": [
+   "Beleswick Bank",
+   "Zelorton Bank",
+   "Sararfield Bank",
+   "Quillgate Bank",
+   "Talorwood Bank",
+   "Ivoorbury Bank"
+  ],
+  "mentions": [
+   "Kesorhaven Group"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-033",
+  "template": "exposure",
+  "difficulty": "hard",
+  "question": "If Hartangate Holdings defaults, which banks are exposed because they lend to Hartangate Holdings or to any of its subsidiaries? A subsidiary is a company owned more than 50% by the parent or by one of the parent's subsidiaries.",
+  "answer_type": "set",
+  "expected": [
+   "B12",
+   "B16",
+   "B18",
+   "B28"
+  ],
+  "expected_names": [
+   "Ulanhaven Bank",
+   "Verorgate Bank",
+   "Marmore Bank",
+   "Talesfield Bank"
+  ],
+  "mentions": [
+   "Hartangate Holdings"
+  ],
+  "key_tools": [
+   "subsidiaries"
+  ]
+ },
+ {
+  "id": "fin-034",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Rosorwick Group sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Rosorwick Group"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-035",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Talorgate Retail sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Talorgate Retail"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-036",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Norenmore Foods sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Norenmore Foods"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-037",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Rosesstone Pharma sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "yes"
+  ],
+  "expected_names": [
+   "yes"
+  ],
+  "mentions": [
+   "Rosesstone Pharma"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-038",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Penilwood Retail sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "no"
+  ],
+  "expected_names": [
+   "no"
+  ],
+  "mentions": [
+   "Penilwood Retail"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-039",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Penilfield Group sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "no"
+  ],
+  "expected_names": [
+   "no"
+  ],
+  "mentions": [
+   "Penilfield Group"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-040",
+  "template": "sanctions",
+  "difficulty": "hard",
+  "question": "Is Bramilcroft Holdings sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. Answer yes or no.",
+  "answer_type": "bool",
+  "expected": [
+   "no"
+  ],
+  "expected_names": [
+   "no"
+  ],
+  "mentions": [
+   "Bramilcroft Holdings"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-041",
+  "template": "sanctioned_borrowers",
+  "difficulty": "hard",
+  "question": "Which of the companies that Beleswick Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+  "answer_type": "set",
+  "expected": [
+   "C002",
+   "C065",
+   "C185"
+  ],
+  "expected_names": [
+   "Kesorton Group",
+   "Cororhaven Software",
+   "Talorgate Retail"
+  ],
+  "mentions": [
+   "Beleswick Bank"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-042",
+  "template": "sanctioned_borrowers",
+  "difficulty": "hard",
+  "question": "Which of the companies that Zelorton Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+  "answer_type": "set",
+  "expected": [
+   "C015",
+   "C067",
+   "C185"
+  ],
+  "expected_names": [
+   "Oakenwick Holdings",
+   "Norenmore Foods",
+   "Talorgate Retail"
+  ],
+  "mentions": [
+   "Zelorton Bank"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ },
+ {
+  "id": "fin-043",
+  "template": "sanctioned_borrowers",
+  "difficulty": "hard",
+  "question": "Which of the companies that Ulesgate Bank lends to are sanctioned? Use the 50% rule: an entity is sanctioned if it is on the sanctions list, or if sanctioned entities together directly own 50% or more of it. A company sanctioned under this rule counts as a sanctioned owner of the companies it owns. If none are, answer with an empty list.",
+  "answer_type": "set",
+  "expected": [],
+  "expected_names": [],
+  "mentions": [
+   "Ulesgate Bank"
+  ],
+  "key_tools": [
+   "sanctions_check"
+  ]
+ }
+]
