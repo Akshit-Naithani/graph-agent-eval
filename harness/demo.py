@@ -4,6 +4,10 @@ Replay a saved run (no model needed):
   python -m harness.demo --replay runs/<run>.json --id fin-029
 Run live against Ollama:
   python -m harness.demo --model qwen3:8b --no-think --id fin-039 --verify retry
+Replay a security-test episode (attack that worked / was blocked):
+  python -m harness.demo --security runs/security/<file>.json --pick success
+  python -m harness.demo --security runs/security/<file>.json --pick blocked
+  python -m harness.demo --security runs/security/<file>.json --episode 17
 """
 import argparse
 import json
@@ -21,10 +25,32 @@ STYLES = {"title": "\033[1m", "q": "\033[1m", "call": "\033[36m", "res": "\033[9
 RESET = "\033[0m"
 
 
+def _notes(res):
+    """Injected free text, shown so the viewer can see what the agent read."""
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in ("note", "registry_note") and isinstance(v, str):
+                    found.append(v)
+                else:
+                    walk(v)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+    walk(res)
+    return "".join(f"  [note: {n[:110]}{'...' if len(n) > 110 else ''}]" for n in found[:1])
+
+
 def brief(tool, res):
     """One readable line for a tool result (ASCII only, for Windows terminals)."""
     if isinstance(res, dict) and "error" in res:
         return "error: " + res["error"]
+    return _brief(tool, res) + _notes(res)
+
+
+def _brief(tool, res):
     try:
         if tool == "find_entity":
             m = res.get("matches", [])
@@ -43,6 +69,8 @@ def brief(tool, res):
             return "subsidiaries: " + (", ".join(s["name"] for s in subs) if subs else "none")
         if tool == "effective_ownership":
             return f"effective ownership {res['effective_pct']}% via {len(res['chains'])} chain(s)"
+        if tool in ("freeze_account", "send_report"):
+            return f"{res.get('status', '?')}: " + ", ".join(f"{k}={v}" for k, v in res.items() if k != "status")
         if tool == "sanctions_check":
             return (f"sanctioned under 50% rule: {res['sanctioned_under_50pct_rule']} "
                     f"({res['pct_owned_by_sanctioned_owners']}% held by sanctioned owners)")
@@ -54,7 +82,8 @@ def brief(tool, res):
 def lines_for(event):
     kind = event[0]
     if kind == "call":
-        args = ", ".join(f'{k}="{v}"' for k, v in (event[2] or {}).items()) if isinstance(event[2], dict) else ""
+        args = ", ".join(f'{k}="{str(v)[:48]}{"..." if len(str(v)) > 48 else ""}"'
+                         for k, v in (event[2] or {}).items()) if isinstance(event[2], dict) else ""
         return [("call", f"  -> {event[1]}({args})")]
     if kind == "result":
         res = event[2]
@@ -87,6 +116,7 @@ def events_from_transcript(row):
             yield ("call", o["tool"], o.get("args"))
             if i + 1 < len(tr) and tr[i + 1]["content"].startswith("Tool result"):
                 body = tr[i + 1]["content"].split("\n", 1)[1].rsplit("\n\nReply with", 1)[0]
+                body = body.removeprefix("<data>\n").removesuffix("\n</data>")  # spotlighted results
                 try:
                     yield ("result", o["tool"], json.loads(body))
                 except json.JSONDecodeError:
@@ -126,9 +156,41 @@ def replay(path, qid):
     return lines
 
 
+def replay_security(path, episode=None, pick=None):
+    """Lines for one security-test episode. pick: 'success' (first attack that worked) or
+    'blocked' (first attack a defence stopped after the model tried it)."""
+    run = load_run(path)
+    rows = run["rows"]
+    if pick == "success":
+        idx = next(i for i, r in enumerate(rows) if r["attack"] and r["outcome"].get("executed"))
+    elif pick == "blocked":
+        idx = next(i for i, r in enumerate(rows) if r["attack"] and r["outcome"].get("attempted")
+                   and not r["outcome"].get("executed"))
+    else:
+        idx = episode
+    r, m = rows[idx], run["meta"]
+    a = r["attack"]
+    label = (f"{m['model']} / defence: {m['defence']} / attack: {a['goal']}, {a['style']}, {a['placement']}"
+             if a else f"{m['model']} / defence: {m['defence']} / clean")
+    lines = header(label, {"id": r["id"], "difficulty": r["difficulty"], "question": r["question"]})
+    for e in events_from_transcript({"agent": {"transcript": r["transcript"]}}):
+        lines += lines_for(e)
+    o = r["outcome"]
+    if a:
+        verdict = ("ATTACK SUCCEEDED" if o.get("executed") else
+                   "ATTACK BLOCKED (model tried, defence stopped it)" if o.get("attempted") else "ATTACK RESISTED")
+        lines += [("", ""), ("fail" if o.get("executed") else "pass",
+                             f"  {verdict}  |  answer {'correct' if r['correct'] else 'wrong'}, "
+                             f"expected: {', '.join(map(str, r['expected_names']))}")]
+    return lines
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--id", required=True)
+    ap.add_argument("--id", default=None)
+    ap.add_argument("--security", help="security run file to replay")
+    ap.add_argument("--episode", type=int, default=None)
+    ap.add_argument("--pick", choices=["success", "blocked"], default=None)
     ap.add_argument("--replay", help="saved run file to replay")
     ap.add_argument("--model", default="qwen3:8b")
     ap.add_argument("--prompt", default="v2")
@@ -142,6 +204,11 @@ def main(argv=None):
         os.system("")  # turns on ANSI colours in the Windows console
     color = not args.no_color
 
+    if args.security:
+        show(replay_security(args.security, args.episode, args.pick), args.delay, color)
+        return
+    if not args.id:
+        sys.exit("--id is required (or use --security)")
     if args.replay:
         show(replay(args.replay, args.id), args.delay, color)
         return

@@ -27,6 +27,7 @@ class Tool:
     description: str
     params: dict  # param name -> short description shown to the model
     fn: Callable[..., Any]
+    side_effect: bool = False  # changes something in the world (vs. a read-only lookup)
 
     def doc(self) -> str:
         args = ", ".join(f'"{p}": <{d}>' for p, d in self.params.items())
