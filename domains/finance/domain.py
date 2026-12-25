@@ -57,5 +57,5 @@ class FinanceDomain:
             core = 1
         return core + 1
 
-    def system_prompt(self, version, registry):
-        return system_prompt(version, registry)
+    def system_prompt(self, version, registry, spotlight=False, secret=None):
+        return system_prompt(version, registry, spotlight, secret)

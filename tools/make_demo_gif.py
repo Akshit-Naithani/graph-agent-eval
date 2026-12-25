@@ -1,6 +1,8 @@
 """Render a saved trace as an animated terminal GIF for the README (dev tool, needs Pillow).
 
   python tools/make_demo_gif.py runs/<run>.json fin-029 docs/demo.gif
+  python tools/make_demo_gif.py --security runs/security/<file>.json success docs/attack.gif
+  python tools/make_demo_gif.py --security runs/security/<file>.json blocked docs/blocked.gif
 """
 import sys
 import textwrap
@@ -9,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-from harness.demo import replay  # noqa: E402
+from harness.demo import replay, replay_security  # noqa: E402
 
 COLORS = {"title": (230, 237, 243), "q": (230, 237, 243), "call": (86, 182, 194), "res": (139, 148, 158),
           "err": (248, 81, 73), "check": (210, 153, 34), "ans": (63, 185, 80), "pass": (63, 185, 80),
@@ -20,9 +22,10 @@ BG, BAR = (13, 17, 23), (33, 38, 45)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 
-def main(run, qid, out, width_chars=100, size=15):
+def main(run, qid, out, width_chars=100, size=15, security=False):
     lines = []
-    for style, text in replay(run, qid):
+    source = replay_security(run, pick=qid) if security else replay(run, qid)
+    for style, text in source:
         for i, part in enumerate(textwrap.wrap(text, width_chars, subsequent_indent="       ") or [""]):
             lines.append((style, part, i == 0))
     font = ImageFont.truetype(FONT, size)
@@ -48,4 +51,7 @@ def main(run, qid, out, width_chars=100, size=15):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[1] == "--security":
+        main(*sys.argv[2:5], security=True)
+    else:
+        main(*sys.argv[1:4])
